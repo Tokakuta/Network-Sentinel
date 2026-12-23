@@ -49,7 +49,13 @@ Données volontairement fictives. Les compteurs ne distinguent pas « inconnu »
 
 Chronologie filtrable des changements d'état et opérations de démonstration. Ne pas enregistrer de données inutiles ni de trafic réseau.
 
-## 5. Paramètres
+## 5. Alertes
+
+![Capture de l'écran Alertes](../assets/alerts-demo.webp)
+
+Trois scénarios permettent de tester l'inventaire sans accéder à un réseau : changement d'état, latence élevée et ajout d'un appareil fictif. La boîte d'alertes indique les éléments non acquittés. Les règles peuvent être activées ou désactivées; le seuil de latence est réglable. Les statuts sont identifiables sans couleur seule.
+
+## 6. Paramètres
 
 Affichage du mode, paramètres de la démo, thème et réinitialisation. Une future collecte réelle nécessitera un consentement explicite, une portée autorisée et un mécanisme d'arrêt.
 

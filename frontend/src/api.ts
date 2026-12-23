@@ -1,4 +1,4 @@
-import type {DemoState,Device} from './model';
+import type {DemoState,Device,Scenario,RuleKind,AlertRule} from './model';
 export const apiMode=import.meta.env.MODE==='api'||import.meta.env.VITE_DATA_DRIVER==='api';
 async function request(path:string,method='GET',body?:unknown):Promise<DemoState>{
  const response=await fetch(`/api${path}`,{method,headers:body===undefined?undefined:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),cache:'no-store'});
@@ -8,6 +8,9 @@ async function request(path:string,method='GET',body?:unknown):Promise<DemoState
  return state;
 }
 export const loadState=()=>request('/demo/state');
-export const simulate=()=>request('/demo/advance','POST');
+export const simulate=(scenario:Scenario='status')=>request(`/demo/advance?scenario=${scenario}`,'POST');
 export const resetState=()=>request('/demo/reset','POST');
 export const saveDevice=(id:string,fields:Partial<Pick<Device,'name'|'notes'>>)=>request(`/devices/${encodeURIComponent(id)}`,'PATCH',fields);
+
+export const saveRule=(kind:RuleKind,patch:Partial<Pick<AlertRule,'enabled'|'thresholdMs'>>)=>request(`/alerts/rules/${kind}`,'PATCH',patch);
+export const acknowledgeAlert=(id:number)=>request(`/alerts/${id}/acknowledge`,'POST');

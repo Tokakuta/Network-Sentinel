@@ -11,6 +11,16 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from .database import Database
 
 Status=Literal['online','offline','unknown']
+RuleKind=Literal['offline','latency','discovery']
+Scenario=Literal['status','latency','discovery']
+class RulePatch(BaseModel):
+    model_config=ConfigDict(extra='forbid')
+    enabled: bool|None=None
+    thresholdMs: int|None=Field(default=None,ge=10,le=1000,strict=True)
+    @model_validator(mode='after')
+    def validate_patch(self):
+        if not self.model_fields_set or any(getattr(self,key) is None for key in self.model_fields_set): raise ValueError('Provide non-null rule settings')
+        return self
 class DevicePatch(BaseModel):
     model_config=ConfigDict(extra='forbid')
     name: str | None=Field(default=None,min_length=1,max_length=70)
@@ -71,8 +81,22 @@ def create_app(db_path: str|Path|None=None, *, serve_frontend: bool=True) -> Fas
         return result
     @app.get('/api/events')
     def events(): return database.state()['events']
+    @app.get('/api/alerts')
+    def alerts(): return database.state()['alerts']
+    @app.get('/api/alerts/rules')
+    def rules(): return database.state()['rules']
+    @app.patch('/api/alerts/rules/{kind}')
+    def update_rule(kind: RuleKind,patch:RulePatch):
+        fields=patch.model_dump(exclude_unset=True)
+        if 'thresholdMs' in fields and kind!='latency': raise HTTPException(422,'Only the latency rule has a threshold')
+        return database.rule(kind,fields)
+    @app.post('/api/alerts/{alert_id}/acknowledge')
+    def acknowledge(alert_id:int):
+        result=database.acknowledge(alert_id)
+        if result is None: raise HTTPException(404,'Alert not found')
+        return result
     @app.post('/api/demo/advance')
-    def advance(): return database.advance()
+    def advance(scenario:Scenario='status'): return database.advance(scenario)
     @app.post('/api/demo/reset')
     def reset(): return database.reset()
     # The API build can be served by the same localhost process, without CORS.

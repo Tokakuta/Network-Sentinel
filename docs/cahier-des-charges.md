@@ -19,6 +19,9 @@ Créer une application de supervision locale permettant de comprendre quels équ
 | F06 | Utiliser le mode démo | Les écrans fonctionnent sans connexion à un réseau ni permissions spéciales. |
 | F07 | Comprendre l'origine des données | Le mode et la date de dernière observation sont toujours affichés. |
 | F08 | Réinitialiser le jeu de démo | Retour à un état connu, avec confirmation avant effacement. |
+| F09 | Consulter les alertes | Liste, filtre non acquitté, détail du type et de la valeur. |
+| F10 | Personnaliser les règles | Désactivation par règle, seuil de 10 à 1 000 ms pour la latence. |
+| F11 | Simuler les trois scénarios | Changement d'état, latence fictive et nouvel appareil synthétique. |
 
 ## 3. Exigences non fonctionnelles
 

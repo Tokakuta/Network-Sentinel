@@ -18,3 +18,6 @@ backend/data/
 frontend/*-demo.webp
 *.sqlite3-*
 *.sqlite-*
+
+frontend/alerts-demo.png
+frontend/alerts-demo.webp

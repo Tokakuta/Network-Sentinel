@@ -27,6 +27,8 @@ Les étapes ne sont pas liées à une date fixe. Chaque phase doit être validé
 - [x] Connecter la démo et les événements simulés
 - [x] Relier les pages à l'API
 - [x] Tester les changements d'état, l'historique, les mises à jour concurrentes et la persistance
+- [x] Implémenter les alertes locales, le seuil personnalisable et l'acquittement
+- [x] Tester les règles désactivées et la persistance des alertes après redémarrage
 - [ ] Développer une gestion avancée des données périmées pour la future collecte optionnelle
 
 **Terminé quand :** les observations synthétiques persistent et l'interface reflète les changements.
@@ -53,4 +55,4 @@ Les étapes ne sont pas liées à une date fixe. Chaque phase doit être validé
 
 ## Première session de développement
 
-Le prototype comprend douze appareils fictifs et une simulation déterministe. L'API locale et SQLite sont également implémentées et testées. La prochaine session peut étendre les alertes locales ou préparer un import manuel de données explicitement autorisées.
+Le prototype comprend douze appareils fictifs et une simulation déterministe. L'API locale et SQLite sont également implémentées et testées. Les alertes locales et leurs réglages sont implémentés. La prochaine session peut préparer un import manuel de données explicitement autorisées.

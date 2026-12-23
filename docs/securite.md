@@ -4,7 +4,7 @@
 
 Network Sentinel est un projet défensif d'inventaire et de supervision. Il doit être utilisé exclusivement avec des données synthétiques, sur son propre réseau ou sur un laboratoire pour lequel une autorisation explicite a été donnée. La présence d'un appareil sur un Wi-Fi partagé n'autorise pas son analyse.
 
-Le MVP n'implémente aucune découverte réseau réelle. Il offre un mode autonome dans le navigateur, ainsi qu'un mode FastAPI/SQLite servi uniquement en boucle locale. Il ne capture pas de trafic, ne tente aucune authentification, n'exploite pas de failles et ne recherche pas de services sur des systèmes tiers.
+Le MVP n'implémente aucune découverte réseau réelle. Les alertes de latence utilisent exclusivement une valeur synthétique, et les appareils ajoutés par simulation utilisent des adresses réservées à la documentation. Aucun paquet réseau n'est envoyé. Il offre un mode autonome dans le navigateur, ainsi qu'un mode FastAPI/SQLite servi uniquement en boucle locale. Il ne capture pas de trafic, ne tente aucune authentification, n'exploite pas de failles et ne recherche pas de services sur des systèmes tiers.
 
 ## Principes de conception
 

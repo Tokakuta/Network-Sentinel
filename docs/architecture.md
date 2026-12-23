@@ -21,6 +21,8 @@ Le mode démonstration est indépendant de la future collecte. Les services mét
 | Observation | id, device_id, observed_at, state, source |
 | Event | id, device_id, occurred_at, previous_state, new_state, summary |
 | Settings | mode, theme, demo_seed |
+| AlertRule | kind, enabled, threshold_ms |
+| Alert | id, kind, device_id, observed_at, value_ms, acknowledged |
 
 États : `online`, `offline`, `unknown`. La dernière observation est calculée ou mise à jour lors de chaque observation valide. Horodatages stockés en UTC et convertis par l'interface.
 
@@ -39,7 +41,11 @@ Les noms, adresses et identifiants de démo doivent être entièrement synthéti
 | GET /api/devices/{id}/observations | Historique |
 | GET /api/events | Événements |
 | POST /api/demo/reset | Réinitialisation des seules données fictives |
-| POST /api/demo/advance | Simulation d'un nouvel état |
+| POST /api/demo/advance?scenario=status\|latency\|discovery | Simulation d'un scénario |
+| GET /api/alerts | Boîte d'alertes |
+| GET /api/alerts/rules | Règles actuelles |
+| PATCH /api/alerts/rules/{kind} | Modifier activation et seuil |
+| POST /api/alerts/{id}/acknowledge | Acquitter une alerte |
 
 ## Organisation future du code
 

@@ -34,8 +34,16 @@ Network Sentinel est un projet de développement full-stack et de cybersécurit�
 | **Inventaire** | Liste des dispositifs, recherche, catégories et filtres de statut. |
 | **Fiches appareils** | Métadonnées, dernière observation, notes et historique. |
 | **Activité** | Chronologie des changements d'état. |
-| **Alertes locales** | Notifications de changement significatif, à développer après le prototype. |
+| **Alertes locales** | Centre d’alertes, règles activables, seuil de latence ajustable et acquittement. |
 | **Mode démo** | Jeu de données fictives, indépendant du réseau réel. |
+
+## Centre d'alertes
+
+<div align="center">
+  <img src="assets/alerts-demo.webp" alt="Capture réelle du centre d’alertes et des règles" width="100%"/>
+</div>
+
+Les trois scénarios sont fictifs : changement d'état, dépassement du seuil de latence (10 à 1 000 ms) et nouvel appareil simulé. Chaque règle peut être désactivée. Les alertes peuvent être acquittées et filtrées; les paramètres persistent dans les deux modes. Aucun ping ni scan n'est exécuté.
 
 ## Architecture
 
@@ -81,11 +89,11 @@ La séparation entre les données, les services et l'interface permet de constru
 - [x] API locale et stockage SQLite
 - [x] Historique et événements simulés côté interface
 - [x] Persistance et historique côté serveur
-- [ ] Alertes locales
+- [x] Centre d’alertes locales et règles personnalisables
 - [ ] Étude d'une collecte locale autorisée, optionnelle
 - [ ] Tests, documentation de lancement et démo portfolio
 
-**Prochaine étape :** améliorer les alertes et la documentation de l'import manuel d'inventaires autorisés. Aucune découverte de réseau n'est active.
+**Prochaine étape :** préparer un import manuel d'inventaires explicitement autorisés et finaliser les scénarios portfolio. Aucune découverte de réseau n'est active.
 
 ## Lancer le prototype
 

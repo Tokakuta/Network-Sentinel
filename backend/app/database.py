@@ -14,6 +14,7 @@ DEVICES = [
 ]
 BASE = datetime(2000,1,1,16,tzinfo=timezone.utc)
 STATES = ('online','offline','unknown')
+RULES = (('offline',1,None),('latency',1,100),('discovery',1,None))
 
 def instant(tick: int) -> str:
     return (BASE + timedelta(hours=tick)).isoformat()
@@ -32,8 +33,15 @@ class Database:
                 'CREATE TABLE IF NOT EXISTS history (tick INTEGER PRIMARY KEY, observed_at TEXT NOT NULL, online INTEGER NOT NULL)',
                 'CREATE TABLE IF NOT EXISTS events (id INTEGER PRIMARY KEY, occurred_at TEXT NOT NULL, device_id TEXT NOT NULL REFERENCES devices(id), device_name TEXT NOT NULL, previous_state TEXT NOT NULL, new_state TEXT NOT NULL)',
                 'CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY,value TEXT NOT NULL)',
+                'CREATE TABLE IF NOT EXISTS alert_rules (kind TEXT PRIMARY KEY, enabled INTEGER NOT NULL, threshold_ms INTEGER)',
+                'CREATE TABLE IF NOT EXISTS alerts (id INTEGER PRIMARY KEY, kind TEXT NOT NULL, device_id TEXT NOT NULL REFERENCES devices(id), device_name TEXT NOT NULL, occurred_at TEXT NOT NULL, value_ms INTEGER, acknowledged INTEGER NOT NULL DEFAULT 0)',
             ): db.execute(stmt)
+            columns={r['name'] for r in db.execute('PRAGMA table_info(devices)')}
+            if 'latency_ms' not in columns:
+                db.execute('ALTER TABLE devices ADD COLUMN latency_ms INTEGER')
+                db.execute("UPDATE devices SET latency_ms=12+(position-1)*2 WHERE status='online'")
             if db.execute("SELECT 1 FROM settings WHERE key='tick'").fetchone() is None: self._seed(db)
+            else: db.executemany('INSERT OR IGNORE INTO alert_rules VALUES(?,?,?)',RULES)
 
     @contextmanager
     def connect(self, write: bool=False):
@@ -51,28 +59,31 @@ class Database:
             db.close()
 
     def _seed(self, db: sqlite3.Connection):
-        for table in ('observations','events','history','devices','settings'):
+        for table in ('alerts','alert_rules','observations','events','history','devices','settings'):
             db.execute(f'DELETE FROM {table}')  # table names are fixed constants
         for i,(name,category,address,status) in enumerate(DEVICES,1):
             seen = None if status=='unknown' else (BASE-timedelta(minutes=18)).isoformat() if status=='offline' else instant(0)
             ident=f'demo-{i}'
-            db.execute('INSERT INTO devices VALUES(?,?,?,?,?,?,?,?)',(ident,i,name,category,address,status,seen,''))
+            db.execute('INSERT INTO devices(id,position,name,category,address,status,seen_at,notes,latency_ms) VALUES(?,?,?,?,?,?,?,?,?)',(ident,i,name,category,address,status,seen,'',12+(i-1)*2 if status=='online' else None))
             if seen: db.execute('INSERT INTO observations(device_id,observed_at,state) VALUES(?,?,?)',(ident,seen,status))
         for tick,count in enumerate((6,7,8,7,9,8,10,9,8),-8):
             db.execute('INSERT INTO history VALUES(?,?,?)',(tick,instant(tick),count))
         db.execute('INSERT INTO events VALUES(?,?,?,?,?,?)',(0,(BASE-timedelta(minutes=18)).isoformat(),'demo-3','Media server','online','offline'))
         db.execute('INSERT INTO settings VALUES(?,?)',('tick','0'))
+        db.executemany('INSERT INTO alert_rules VALUES(?,?,?)',RULES)
 
     @staticmethod
     def device(row):
-        return {'id':row['id'],'name':row['name'],'category':row['category'],'address':row['address'],'status':row['status'],'seen':label(row['seen_at']) if row['seen_at'] else 'Never','notes':row['notes']}
+        return {'id':row['id'],'name':row['name'],'category':row['category'],'address':row['address'],'status':row['status'],'seen':label(row['seen_at']) if row['seen_at'] else 'Never','notes':row['notes'],'latencyMs':row['latency_ms']}
 
     def _state(self, db):
         devices=[self.device(row) for row in db.execute('SELECT * FROM devices ORDER BY position')]
         history=[{'time':label(row['observed_at']),'online':row['online']} for row in db.execute('SELECT * FROM history ORDER BY tick')]
         events=[{'id':row['id'],'time':label(row['occurred_at']),'device':row['device_name'],'from':row['previous_state'],'to':row['new_state']} for row in db.execute('SELECT * FROM events ORDER BY id DESC')]
         tick=int(db.execute("SELECT value FROM settings WHERE key='tick'").fetchone()[0])
-        return {'devices':devices,'history':history,'events':events,'tick':tick}
+        rules=[{'kind':row['kind'],'enabled':bool(row['enabled']),'thresholdMs':row['threshold_ms']} for row in db.execute('SELECT * FROM alert_rules ORDER BY rowid')]
+        alerts=[{'id':row['id'],'kind':row['kind'],'deviceId':row['device_id'],'device':row['device_name'],'time':label(row['occurred_at']),'valueMs':row['value_ms'],'acknowledged':bool(row['acknowledged'])} for row in db.execute('SELECT * FROM alerts ORDER BY id DESC')]
+        return {'devices':devices,'history':history,'events':events,'tick':tick,'rules':rules,'alerts':alerts}
 
     def state(self):
         with self.connect() as db: return self._state(db)
@@ -94,20 +105,56 @@ class Database:
                 if key in fields: db.execute(f'UPDATE devices SET {key}=? WHERE id=?',(fields[key],ident))
             return self._state(db)
 
-    def advance(self):
+    def _add_alert(self, db, tick, kind, device_id, name, now, value=None):
+        rule=db.execute('SELECT enabled FROM alert_rules WHERE kind=?',(kind,)).fetchone()
+        if rule and rule['enabled']:
+            db.execute('INSERT INTO alerts(id,kind,device_id,device_name,occurred_at,value_ms) VALUES(?,?,?,?,?,?)',(tick,kind,device_id,name,now,value))
+            db.execute('DELETE FROM alerts WHERE id NOT IN (SELECT id FROM alerts ORDER BY id DESC LIMIT 100)')
+
+    def rule(self, kind, fields):
+        with self.connect(write=True) as db:
+            if db.execute('SELECT 1 FROM alert_rules WHERE kind=?',(kind,)).fetchone() is None: return None
+            if 'enabled' in fields: db.execute('UPDATE alert_rules SET enabled=? WHERE kind=?',(int(fields['enabled']),kind))
+            if 'thresholdMs' in fields: db.execute('UPDATE alert_rules SET threshold_ms=? WHERE kind=?',(fields['thresholdMs'],kind))
+            return self._state(db)
+
+    def acknowledge(self, ident):
+        with self.connect(write=True) as db:
+            row=db.execute('SELECT 1 FROM alerts WHERE id=?',(ident,)).fetchone()
+            if row is None:return None
+            db.execute('UPDATE alerts SET acknowledged=1 WHERE id=?',(ident,))
+            return self._state(db)
+
+    def advance(self, scenario='status'):
         with self.connect(write=True) as db:
             tick=int(db.execute("SELECT value FROM settings WHERE key='tick'").fetchone()[0])+1
-            pos=(tick*5+9)%len(DEVICES)+1
-            device=db.execute('SELECT * FROM devices WHERE position=?',(pos,)).fetchone()
-            old=device['status']; new='offline' if old=='online' else 'online'; now=instant(tick)
-            db.execute('UPDATE devices SET status=?,seen_at=? WHERE id=?',(new,now,device['id']))
-            db.execute('INSERT INTO observations(device_id,observed_at,state) VALUES(?,?,?)',(device['id'],now,new))
-            db.execute('INSERT INTO events VALUES(?,?,?,?,?,?)',(tick,now,device['id'],device['name'],old,new))
+            now=instant(tick); total=db.execute('SELECT COUNT(*) FROM devices').fetchone()[0]
+            if scenario=='status':
+                pos=(tick*5+9)%total+1; device=db.execute('SELECT * FROM devices WHERE position=?',(pos,)).fetchone()
+                old=device['status']; new='offline' if old=='online' else 'online'
+                db.execute('UPDATE devices SET status=?,seen_at=?,latency_ms=? WHERE id=?',(new,now,12+(pos-1)*2 if new=='online' else None,device['id']))
+                db.execute('INSERT INTO observations(device_id,observed_at,state) VALUES(?,?,?)',(device['id'],now,new))
+                db.execute('INSERT INTO events VALUES(?,?,?,?,?,?)',(tick,now,device['id'],device['name'],old,new))
+                if new=='offline': self._add_alert(db,tick,'offline',device['id'],device['name'],now)
+            elif scenario=='latency':
+                threshold=db.execute("SELECT threshold_ms FROM alert_rules WHERE kind='latency'").fetchone()[0]
+                device=db.execute("SELECT * FROM devices WHERE status='online' AND COALESCE(latency_ms,0)<=? ORDER BY position LIMIT 1",(threshold,)).fetchone()
+                if device:
+                    value=threshold+25
+                    db.execute('UPDATE devices SET latency_ms=?,seen_at=? WHERE id=?',(value,now,device['id']))
+                    db.execute('INSERT INTO observations(device_id,observed_at,state) VALUES(?,?,?)',(device['id'],now,'online'))
+                    self._add_alert(db,tick,'latency',device['id'],device['name'],now,value)
+            elif scenario=='discovery' and total<40:
+                pos=total+1; ident=f'demo-{pos}';name=f'Demo device {pos}'
+                db.execute('INSERT INTO devices(id,position,name,category,address,status,seen_at,notes,latency_ms) VALUES(?,?,?,?,?,?,?,?,?)',(ident,pos,name,'Simulated',f'192.0.2.{100+pos}','online',now,'',15))
+                db.execute('INSERT INTO observations(device_id,observed_at,state) VALUES(?,?,?)',(ident,now,'online'))
+                db.execute('INSERT INTO events VALUES(?,?,?,?,?,?)',(tick,now,ident,name,'unknown','online'))
+                self._add_alert(db,tick,'discovery',ident,name,now)
             count=db.execute("SELECT COUNT(*) FROM devices WHERE status='online'").fetchone()[0]
             db.execute('INSERT INTO history VALUES(?,?,?)',(tick,now,count))
             db.execute("UPDATE settings SET value=? WHERE key='tick'",(str(tick),))
             db.execute('DELETE FROM history WHERE tick < ?',(tick-8,))
-            db.execute('DELETE FROM events WHERE id < ?',(tick-29,))
+            db.execute('DELETE FROM events WHERE id NOT IN (SELECT id FROM events ORDER BY id DESC LIMIT 30)')
             return self._state(db)
 
     def reset(self):

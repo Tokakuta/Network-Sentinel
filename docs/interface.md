@@ -2,23 +2,27 @@
 
 ## Style visuel proposé
 
-Dark mode principal, inspiré des consoles de monitoring modernes : fond bleu-noir, surfaces légèrement plus claires, accent cyan, vert pour disponible, orange pour état à vérifier, gris pour inconnu. Typographie lisible et monospace pour les données techniques.
+Interface sombre et sobre de supervision : fond anthracite, surfaces légèrement plus claires, accent bleu discret pour les actions, couleurs réservées aux états. Typographie système, monospace pour les adresses et les identifiants. Pas de dégradés, de lueurs, d'ornements ni d'emojis décoratifs. Le [concept visuel](../assets/dashboard-concept.svg) présente le design actualisé.
 
 | Token | Valeur proposée | Usage |
 |---|---|---|
-| background | #0B1020 | Fond général |
-| surface | #131B2E | Cartes |
-| border | #28324A | Séparateurs |
-| text | #E8EEF8 | Texte principal |
-| muted | #9DAAC0 | Texte secondaire |
-| accent | #49D7F2 | Actions et liens |
-| online | #44D7A8 | En ligne |
-| offline | #EFA960 | Hors ligne |
-| unknown | #A6ADC0 | Inconnu |
+| background | #11151B | Fond général |
+| surface | #151A21 | Cartes |
+| border | #303844 | Séparateurs |
+| text | #E9EDF3 | Texte principal |
+| muted | #9BA6B7 | Texte secondaire |
+| accent | #93B9FF | Actions et liens |
+| online | #71C49A | En ligne |
+| offline | #E5AF78 | Hors ligne |
+| unknown | #A1ABB9 | Inconnu |
 
 Contraste à vérifier au prototype. Les statuts associent une couleur, un pictogramme et un libellé.
 
 ## 1. Dashboard
+
+![Concept du dashboard](../assets/dashboard-concept.svg)
+
+La vue privilégie les métriques principales avant les détails, avec des axes et unités sur le graphique. [Référence : bonnes pratiques Grafana](https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/best-practices/).
 
 ```text
 ┌─────────────────────────────────────────────────────────────┐

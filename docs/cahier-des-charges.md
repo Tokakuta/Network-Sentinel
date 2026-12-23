@@ -21,9 +21,11 @@ Créer une application de supervision locale permettant de comprendre quels équ
 | F08 | Réinitialiser le jeu de démo | Retour à un état connu, avec confirmation avant effacement. |
 | F09 | Consulter les alertes | Liste, filtre non acquitté, détail du type et de la valeur. |
 | F10 | Personnaliser les règles | Désactivation par règle, seuil de 10 à 1 000 ms pour la latence. |
-| F11 | Simuler les trois scénarios | Changement d'état, latence fictive et nouvel appareil synthétique. |
+| F11 | Simuler les scénarios ciblés | Panne, rétablissement, latence fictive et nouvel appareil synthétique. |
 | F12 | Importer un inventaire autorisé | CSV local, prévisualisation, données minimales, consentement et dédoublonnage. |
 | F13 | Gérer l'inventaire importé | Recherche et suppression; aucun effet de la réinitialisation de la démo. |
+| F14 | Visualiser une démo en direct | Cadence réglable, pause et arrêt quand la page est masquée. |
+| F15 | Trier les alertes et rechercher l'activité | Filtre type/statut et acquittement global. |
 
 ## 3. Exigences non fonctionnelles
 

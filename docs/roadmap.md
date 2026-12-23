@@ -28,6 +28,8 @@ Les étapes ne sont pas liées à une date fixe. Chaque phase doit être validé
 - [x] Relier les pages à l'API
 - [x] Tester les changements d'état, l'historique, les mises à jour concurrentes et la persistance
 - [x] Implémenter les alertes locales, le seuil personnalisable et l'acquittement
+- [x] Ajouter les scénarios ciblés panne/rétablissement et le mode de simulation automatique
+- [x] Ajouter le résumé d'alertes, la dernière activité et les filtres dédiés
 - [x] Tester les règles désactivées et la persistance des alertes après redémarrage
 - [ ] Développer une gestion avancée des données périmées pour la future collecte optionnelle
 

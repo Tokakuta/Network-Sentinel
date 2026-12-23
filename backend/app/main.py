@@ -13,7 +13,7 @@ from .inventory import InventoryImport,InventoryRemove,InventoryClear
 
 Status=Literal['online','offline','unknown']
 RuleKind=Literal['offline','latency','discovery']
-Scenario=Literal['status','latency','discovery']
+Scenario=Literal['status','offline','recover','latency','discovery']
 class RulePatch(BaseModel):
     model_config=ConfigDict(extra='forbid')
     enabled: bool|None=None
@@ -95,6 +95,8 @@ def create_app(db_path: str|Path|None=None, *, serve_frontend: bool=True) -> Fas
         fields=patch.model_dump(exclude_unset=True)
         if 'thresholdMs' in fields and kind!='latency': raise HTTPException(422,'Only the latency rule has a threshold')
         return database.rule(kind,fields)
+    @app.post('/api/alerts/acknowledge-all')
+    def acknowledge_all(): return database.acknowledge_all()
     @app.post('/api/alerts/{alert_id}/acknowledge')
     def acknowledge(alert_id:int):
         result=database.acknowledge(alert_id)

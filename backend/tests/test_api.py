@@ -88,3 +88,8 @@ def test_inventory_normalizes_ipv6_and_clears_only_with_consent(tmp_path):
     s=c.post('/api/inventory/import',json={'authorized':True,'records':[record]}).json();assert s['records'][0]['address']=='2001:db8::1'
     assert c.post('/api/inventory/clear',json={'confirm':True}).json()==[]
     assert c.get('/api/summary').json()['total']==12
+
+def test_direct_offline_recovery_and_ack_all(tmp_path):
+    c=client(tmp_path/'demo.sqlite3');s=c.post('/api/demo/advance?scenario=offline').json();assert s['alerts'][0]['kind']=='offline' and sum(d['status']=='offline' for d in s['devices'])==3
+    s=c.post('/api/demo/advance?scenario=recover').json();assert sum(d['status']=='online' for d in s['devices'])==8
+    c.post('/api/demo/advance?scenario=latency');s=c.post('/api/alerts/acknowledge-all').json();assert s['alerts'] and all(a['acknowledged'] for a in s['alerts'])

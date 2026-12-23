@@ -26,7 +26,7 @@ La vue privilégie les métriques principales avant les détails, avec des axes 
 
 Le prototype interactif suit cette direction. [Capture ordinateur](../assets/desktop-demo.webp) · [Capture mobile](../assets/mobile-demo.webp).
 
-La navigation principale est horizontale. Les quatre indicateurs sont regroupés sans cartes individuelles : total, en ligne, hors ligne et inconnus. Le graphique de disponibilité occupe la largeur du contenu, avec une courbe lissée illustrant des observations horaires, un axe de temps, un axe du nombre d'appareils et un point de lecture sur la dernière observation. Le tableau des appareils récents termine la vue.
+La navigation principale est horizontale. Le contrôle de simulation automatique est visible en haut de l'accueil, avec réglage de la cadence, arrêt explicite et désactivation lorsque la page n'est plus visible. Sous le graphique, un résumé des alertes non acquittées et la dernière activité conduisent aux vues correspondantes. Les quatre indicateurs sont regroupés sans cartes individuelles : total, en ligne, hors ligne et inconnus. Le graphique de disponibilité occupe la largeur du contenu, avec une courbe lissée illustrant des observations horaires, un axe de temps, un axe du nombre d'appareils et un point de lecture sur la dernière observation. Le tableau des appareils récents termine la vue.
 
 Données volontairement fictives. Les compteurs ne distinguent pas « inconnu » et « hors ligne » à tort : seul un changement de statut confirmé devient un événement.
 
@@ -59,7 +59,7 @@ Chronologie filtrable des changements d'état et opérations de démonstration. 
 
 ![Capture de l'écran Alertes](../assets/alerts-demo.webp)
 
-Trois scénarios permettent de tester l'inventaire sans accéder à un réseau : changement d'état, latence élevée et ajout d'un appareil fictif. La boîte d'alertes indique les éléments non acquittés. Les règles peuvent être activées ou désactivées; le seuil de latence est réglable. Les statuts sont identifiables sans couleur seule.
+Quatre scénarios ciblés permettent de tester l'inventaire sans accéder à un réseau : appareil hors ligne, rétablissement, latence élevée et ajout d'un appareil fictif. La boîte d'alertes indique les éléments non acquittés, avec filtres par type et statut, et acquittement global. Les règles peuvent être activées ou désactivées; le seuil de latence est réglable. Les statuts sont identifiables sans couleur seule.
 
 ## 6. Paramètres
 

@@ -42,11 +42,12 @@ Les noms, adresses et identifiants de démo doivent être entièrement synthéti
 | GET /api/devices/{id}/observations | Historique |
 | GET /api/events | Événements |
 | POST /api/demo/reset | Réinitialisation des seules données fictives |
-| POST /api/demo/advance?scenario=status\|latency\|discovery | Simulation d'un scénario |
+| POST /api/demo/advance?scenario=status\|offline\|recover\|latency\|discovery | Simulation d'un scénario |
 | GET /api/alerts | Boîte d'alertes |
 | GET /api/alerts/rules | Règles actuelles |
 | PATCH /api/alerts/rules/{kind} | Modifier activation et seuil |
 | POST /api/alerts/{id}/acknowledge | Acquitter une alerte |
+| POST /api/alerts/acknowledge-all | Acquitter toutes les alertes |
 | GET /api/inventory | Inventaire manuel |
 | POST /api/inventory/import | Ajouter les enregistrements autorisés après validation |
 | POST /api/inventory/remove | Retirer un enregistrement |

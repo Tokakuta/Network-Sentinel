@@ -126,17 +126,26 @@ class Database:
             db.execute('UPDATE alerts SET acknowledged=1 WHERE id=?',(ident,))
             return self._state(db)
 
+    def acknowledge_all(self):
+        with self.connect(write=True) as db:
+            db.execute('UPDATE alerts SET acknowledged=1')
+            return self._state(db)
+
     def advance(self, scenario='status'):
         with self.connect(write=True) as db:
             tick=int(db.execute("SELECT value FROM settings WHERE key='tick'").fetchone()[0])+1
             now=instant(tick); total=db.execute('SELECT COUNT(*) FROM devices').fetchone()[0]
-            if scenario=='status':
-                pos=(tick*5+9)%total+1; device=db.execute('SELECT * FROM devices WHERE position=?',(pos,)).fetchone()
-                old=device['status']; new='offline' if old=='online' else 'online'
-                db.execute('UPDATE devices SET status=?,seen_at=?,latency_ms=? WHERE id=?',(new,now,12+(pos-1)*2 if new=='online' else None,device['id']))
-                db.execute('INSERT INTO observations(device_id,observed_at,state) VALUES(?,?,?)',(device['id'],now,new))
-                db.execute('INSERT INTO events VALUES(?,?,?,?,?,?)',(tick,now,device['id'],device['name'],old,new))
-                if new=='offline': self._add_alert(db,tick,'offline',device['id'],device['name'],now)
+            if scenario in ('status','offline','recover'):
+                if scenario=='status':
+                    pos=(tick*5+9)%total+1; device=db.execute('SELECT * FROM devices WHERE position=?',(pos,)).fetchone()
+                elif scenario=='offline': device=db.execute("SELECT * FROM devices WHERE status='online' ORDER BY position LIMIT 1").fetchone()
+                else: device=db.execute("SELECT * FROM devices WHERE status!='online' ORDER BY position LIMIT 1").fetchone()
+                if device:
+                    pos=device['position']; old=device['status']; new='offline' if old=='online' else 'online'
+                    db.execute('UPDATE devices SET status=?,seen_at=?,latency_ms=? WHERE id=?',(new,now,12+(pos-1)*2 if new=='online' else None,device['id']))
+                    db.execute('INSERT INTO observations(device_id,observed_at,state) VALUES(?,?,?)',(device['id'],now,new))
+                    db.execute('INSERT INTO events VALUES(?,?,?,?,?,?)',(tick,now,device['id'],device['name'],old,new))
+                    if new=='offline': self._add_alert(db,tick,'offline',device['id'],device['name'],now)
             elif scenario=='latency':
                 threshold=db.execute("SELECT threshold_ms FROM alert_rules WHERE kind='latency'").fetchone()[0]
                 device=db.execute("SELECT * FROM devices WHERE status='online' AND COALESCE(latency_ms,0)<=? ORDER BY position LIMIT 1",(threshold,)).fetchone()

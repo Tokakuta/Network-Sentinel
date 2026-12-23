@@ -1,6 +1,6 @@
 export type Status='online'|'offline'|'unknown';
 export type RuleKind='offline'|'latency'|'discovery';
-export type Scenario='status'|'latency'|'discovery';
+export type Scenario='status'|'offline'|'recover'|'latency'|'discovery';
 export type Device={id:string;name:string;category:string;address:string|null;status:Status;seen:string;notes:string;latencyMs:number|null};
 export type Observation={time:string;online:number};
 export type EventItem={id:number;time:string;device:string;from:Status;to:Status};
@@ -23,12 +23,14 @@ export function updateRule(state:DemoState,kind:RuleKind,patch:Partial<Pick<Aler
  return {...state,rules:state.rules.map(r=>r.kind===kind?{...r,...patch}:r)};
 }
 export function acknowledge(state:DemoState,id:number):DemoState{return {...state,alerts:state.alerts.map(a=>a.id===id?{...a,acknowledged:true}:a)}}
+export function acknowledgeAll(state:DemoState):DemoState{return {...state,alerts:state.alerts.map(a=>({...a,acknowledged:true}))}}
 export function advanceDemo(state:DemoState,scenario:Scenario='status'):DemoState{
  const tick=state.tick+1,time=`${String((16+tick)%24).padStart(2,'0')}:00`;let devices=[...state.devices],events=state.events,alerts=state.alerts;
  const addAlert=(kind:RuleKind,device:Device,valueMs:number|null=null)=>{if(state.rules.find(r=>r.kind===kind)?.enabled)alerts=[{id:tick,kind,deviceId:device.id,device:device.name,time,valueMs,acknowledged:false},...alerts].slice(0,100)};
- if(scenario==='status'){
-  const i=(tick*5+9)%devices.length,target=devices[i],next:Status=target.status==='online'?'offline':'online';const changed={...target,status:next,seen:time,latencyMs:next==='online'?12+i*2:null};devices[i]=changed;
-  events=[{id:tick,time,device:target.name,from:target.status,to:next},...events].slice(0,30);if(next==='offline')addAlert('offline',changed);
+ if(scenario==='status'||scenario==='offline'||scenario==='recover'){
+  const i=scenario==='status'?(tick*5+9)%devices.length:devices.findIndex(d=>scenario==='offline'?d.status==='online':d.status!=='online');
+  if(i>=0){const target=devices[i],next:Status=target.status==='online'?'offline':'online';const changed={...target,status:next,seen:time,latencyMs:next==='online'?12+i*2:null};devices[i]=changed;
+  events=[{id:tick,time,device:target.name,from:target.status,to:next},...events].slice(0,30);if(next==='offline')addAlert('offline',changed);}
  }else if(scenario==='latency'){
   const threshold=state.rules.find(r=>r.kind==='latency')?.thresholdMs??100;const i=devices.findIndex(d=>d.status==='online'&&(d.latencyMs??0)<=threshold);
   if(i>=0){const changed={...devices[i],latencyMs:threshold+25,seen:time};devices[i]=changed;addAlert('latency',changed,threshold+25);}

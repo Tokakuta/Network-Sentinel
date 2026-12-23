@@ -14,3 +14,5 @@ export const saveDevice=(id:string,fields:Partial<Pick<Device,'name'|'notes'>>)=
 
 export const saveRule=(kind:RuleKind,patch:Partial<Pick<AlertRule,'enabled'|'thresholdMs'>>)=>request(`/alerts/rules/${kind}`,'PATCH',patch);
 export const acknowledgeAlert=(id:number)=>request(`/alerts/${id}/acknowledge`,'POST');
+
+export const acknowledgeAllAlerts=()=>request('/alerts/acknowledge-all','POST');

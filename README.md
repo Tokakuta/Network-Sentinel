@@ -30,12 +30,16 @@ Network Sentinel est un projet de développement full-stack et de cybersécurit�
 
 | Module | Description |
 | :--- | :--- |
-| **Dashboard** | Vue globale du parc, compteurs, tendances et événements récents. |
+| **Dashboard** | Vue d'ensemble, courbe lissée, alertes non acquittées, dernière activité et simulation en direct. |
 | **Inventaire** | Liste des dispositifs de démo, recherche, filtres et import manuel séparé. |
 | **Fiches appareils** | Métadonnées, dernière observation, notes et historique. |
 | **Activité** | Chronologie des changements d'état. |
 | **Alertes locales** | Centre d’alertes, règles activables, seuil de latence ajustable et acquittement. |
 | **Mode démo** | Jeu de données fictives, indépendant du réseau réel. |
+
+## Simulation interactive
+
+Sur l'accueil, **Start live demo** lance une évolution automatique et **Pause simulation** l'arrête. Choisir un intervalle de 2, 5 ou 10 secondes; les heures affichées sont fictives. On peut toujours avancer manuellement, et la simulation s'arrête si l'on quitte l'accueil ou que l'onglet n'est plus visible. Les compteurs d'alertes et la dernière activité mènent directement aux écrans de détails.
 
 ## Centre d'alertes
 
@@ -43,7 +47,7 @@ Network Sentinel est un projet de développement full-stack et de cybersécurit�
   <img src="assets/alerts-demo.webp" alt="Capture réelle du centre d’alertes et des règles" width="100%"/>
 </div>
 
-Les trois scénarios sont fictifs : changement d'état, dépassement du seuil de latence (10 à 1 000 ms) et nouvel appareil simulé. Chaque règle peut être désactivée. Les alertes peuvent être acquittées et filtrées; les paramètres persistent dans les deux modes. Aucun ping ni scan n'est exécuté.
+Les scénarios sont fictifs : panne, rétablissement, dépassement du seuil de latence (10 à 1 000 ms) et nouvel appareil simulé. Le dashboard propose aussi une simulation manuelle et un mode automatique (une observation simulée toutes les 2, 5 ou 10 secondes), avec arrêt visible. Chaque règle peut être désactivée. Les alertes peuvent être acquittées individuellement ou en bloc et filtrées par type/statut; les paramètres persistent dans les deux modes. Aucun ping ni scan n'est exécuté.
 
 ## Inventaire manuel
 
@@ -150,7 +154,7 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-Pour le backend, installer `backend/requirements-dev.txt` dans l'environnement virtuel puis exécuter `python -m pytest` depuis `backend/`. Le parcours intégré `npm run test:api-browser` vérifie également la persistance SQLite après redémarrage du serveur (nécessite l'environnement Python et Chromium Playwright). Les 8 tests de logique JavaScript/TypeScript, 9 tests API, les deux compilations et les parcours navigateur ordinateur/mobile ont été vérifiés. Les captures correspondent au prototype exécuté avec des données synthétiques. [Voir la capture mobile](assets/mobile-demo.webp).
+Pour le backend, installer `backend/requirements-dev.txt` dans l'environnement virtuel puis exécuter `python -m pytest` depuis `backend/`. Le parcours intégré `npm run test:api-browser` vérifie également la persistance SQLite après redémarrage du serveur (nécessite l'environnement Python et Chromium Playwright). Les 9 tests de logique JavaScript/TypeScript, 10 tests API, les deux compilations et les parcours navigateur ordinateur/mobile ont été vérifiés. Les captures correspondent au prototype exécuté avec des données synthétiques. [Voir la capture mobile](assets/mobile-demo.webp).
 
 ## Sécurité et utilisation responsable
 

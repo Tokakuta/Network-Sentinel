@@ -8,7 +8,10 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
-    "test:browser": "npm run build && node tests/browser-check.cjs"
+    "test:browser": "npm run build && node tests/browser-check.cjs",
+    "dev:api": "vite --host 127.0.0.1 --mode api",
+    "build:api": "tsc --noEmit && vite build --mode api",
+    "test:api-browser": "npm run build:api && node tests/api-browser-check.cjs"
   },
   "dependencies": {
     "react": "^19.2.0",

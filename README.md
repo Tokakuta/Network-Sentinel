@@ -3,7 +3,7 @@
 
   <p>Un projet de supervision locale pour visualiser les équipements de son réseau, leur disponibilité et leurs changements d'état.</p>
 
-  ![Status](https://img.shields.io/badge/status-demo%20prototype-93b9ff?style=flat-square) ![Mode](https://img.shields.io/badge/mode-demo%20first-66758a?style=flat-square) ![License](https://img.shields.io/badge/license-MIT-66758a?style=flat-square)
+  ![Status](https://img.shields.io/badge/status-local%20MVP-93b9ff?style=flat-square) ![Mode](https://img.shields.io/badge/mode-demo%20first-66758a?style=flat-square) ![License](https://img.shields.io/badge/license-MIT-66758a?style=flat-square)
 
   <a href="#aperçu"><b>Aperçu</b></a> ·
   <a href="#fonctionnalités"><b>Fonctionnalités</b></a> ·
@@ -24,7 +24,7 @@
 Network Sentinel est un projet de développement full-stack et de cybersécurité défensive : une interface centralisée pour connaître les équipements d'un réseau personnel ou d'un laboratoire autorisé, suivre leur disponibilité et explorer leur historique.
 
 > [!NOTE]
-> Le prototype front-end fonctionne exclusivement avec des données synthétiques, sans scan de réseau. L'API Python, SQLite et la collecte locale ne sont pas encore implémentées.
+> Le MVP fonctionne exclusivement avec des données synthétiques, sans scan de réseau. Il propose deux modes : démo autonome dans le navigateur ou démo avec API FastAPI et persistance SQLite locales. La collecte réelle n'est pas implémentée.
 
 ## Fonctionnalités
 
@@ -50,7 +50,7 @@ Network Sentinel est un projet de développement full-stack et de cybersécurit�
 
 </div>
 
-Prototype actuel : React + TypeScript, Vite et stockage local dans le navigateur. Stack prévue ensuite : Python + FastAPI, SQLite, tests API avec pytest et Docker Compose éventuel.
+Stack actuelle : React + TypeScript, Vite, Python + FastAPI, SQLite, tests unitaires avec Node et pytest, tests navigateur avec Playwright. Docker Compose reste optionnel.
 
 ```mermaid
 flowchart LR
@@ -78,13 +78,14 @@ La séparation entre les données, les services et l'interface permet de constru
 - [x] Conception et documentation
 - [x] Identité visuelle et maquette du tableau de bord
 - [x] Prototype de l'interface sur données fictives
-- [ ] API locale et stockage SQLite
+- [x] API locale et stockage SQLite
 - [x] Historique et événements simulés côté interface
-- [ ] Alertes et persistance côté serveur
+- [x] Persistance et historique côté serveur
+- [ ] Alertes locales
 - [ ] Étude d'une collecte locale autorisée, optionnelle
 - [ ] Tests, documentation de lancement et démo portfolio
 
-**Prochaine étape :** implémenter l'API locale et le stockage SQLite, en conservant le mode démo par défaut.
+**Prochaine étape :** améliorer les alertes et la documentation de l'import manuel d'inventaires autorisés. Aucune découverte de réseau n'est active.
 
 ## Lancer le prototype
 
@@ -98,6 +99,30 @@ npm run dev
 
 Ouvrir l'adresse locale affichée par Vite. Aucun serveur externe ni accès réseau local n'est requis par l'application. Les dépendances npm sont nécessaires à l'installation.
 
+### Mode SQLite (local)
+
+Prérequis supplémentaires : Python 3.12. Depuis la racine du dépôt, construire l'interface API puis lancer le serveur local :
+
+```bash
+cd frontend
+npm ci
+npm run build:api
+cd ../backend
+python -m venv .venv
+# macOS / Linux
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m app
+```
+
+Sur Windows, remplacer les deux dernières commandes par :
+
+```powershell
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe -m app
+```
+
+Ouvrir http://127.0.0.1:8000. La documentation interactive de l'API est disponible à http://127.0.0.1:8000/docs. Le serveur écoute uniquement sur l'interface de boucle locale. Le fichier SQLite est créé dans `backend/data/`, ignoré par Git. Il ne contient que les données de démonstration.
+
 ### Vérifier
 
 ```bash
@@ -107,7 +132,7 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-Les tests de logique, la compilation et les parcours navigateur ordinateur/mobile ont été vérifiés. Les captures correspondent au prototype exécuté avec des données synthétiques. [Voir la capture mobile](assets/mobile-demo.webp).
+Pour le backend, installer `backend/requirements-dev.txt` dans l'environnement virtuel puis exécuter `python -m pytest` depuis `backend/`. Le parcours intégré `npm run test:api-browser` vérifie également la persistance SQLite après redémarrage du serveur (nécessite l'environnement Python et Chromium Playwright). Les tests de logique, les deux compilations, les tests API et les parcours navigateur ordinateur/mobile ont été vérifiés. Les captures correspondent au prototype exécuté avec des données synthétiques. [Voir la capture mobile](assets/mobile-demo.webp).
 
 ## Sécurité et utilisation responsable
 
@@ -116,7 +141,7 @@ Network Sentinel est réservé aux réseaux et environnements de test pour lesqu
 ## Sécurité du dépôt et licence
 
 - [Politique de sécurité](SECURITY.md) : périmètre et signalement responsable.
-- [Dependabot](.github/dependabot.yml) : recherche hebdomadaire des mises à jour npm et GitHub Actions, sous forme de pull requests.
+- [Dependabot](.github/dependabot.yml) : recherche hebdomadaire des mises à jour npm, Python et GitHub Actions, sous forme de pull requests.
 - [CI](.github/workflows/ci.yml) : tests et compilation lors des modifications du code.
 - [Licence MIT](LICENSE) : réutilisation et modification autorisées selon ses conditions. Le dépôt reste privé.
 

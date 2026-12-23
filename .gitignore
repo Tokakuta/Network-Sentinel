@@ -10,3 +10,11 @@ dist/
 
 frontend/desktop-demo.png
 frontend/mobile-demo.png
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+backend/data/
+frontend/*-demo.webp
+*.sqlite3-*
+*.sqlite-*

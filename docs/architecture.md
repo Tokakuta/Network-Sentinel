@@ -31,6 +31,7 @@ Les noms, adresses et identifiants de démo doivent être entièrement synthéti
 | Méthode et route | Utilité |
 |---|---|
 | GET /api/health | Vérification de l'application |
+| GET /api/demo/state | État complet de la démo, synchronisation UI |
 | GET /api/summary | Compteurs et fraîcheur |
 | GET /api/devices | Liste, recherche, filtres |
 | GET /api/devices/{id} | Fiche |
@@ -59,7 +60,7 @@ Network-Sentinel/
 └── .gitignore
 ```
 
-Le répertoire frontend est implémenté pour le mode de démonstration. L'API, le backend et les fournisseurs réels restent à développer. Le modèle et les règles de simulation sont isolés dans frontend/src/model.ts et testés.
+Le frontend et le backend sont implémentés pour les données de démonstration. Le premier mode fonctionne sans backend (localStorage). Le second utilise FastAPI et SQLite, avec le même format de données. Le serveur local peut servir le frontend compilé en mode API. Aucune source réelle ni collecte n'est implémentée. Les modèles et règles sont testés dans les deux couches.
 
 ## Tests
 

@@ -22,11 +22,12 @@ Les étapes ne sont pas liées à une date fixe. Chaque phase doit être validé
 
 ## Phase 2 — Backend de démonstration
 
-- [ ] Initialiser une API Python et SQLite
-- [ ] Implémenter les entités Device, Observation, Event
-- [ ] Connecter la démo et les événements simulés
-- [ ] Relier les pages à l'API
-- [ ] Tester les cas de changement d'état, données périmées et doublons
+- [x] Initialiser une API Python et SQLite
+- [x] Implémenter les entités Device, Observation, Event
+- [x] Connecter la démo et les événements simulés
+- [x] Relier les pages à l'API
+- [x] Tester les changements d'état, l'historique, les mises à jour concurrentes et la persistance
+- [ ] Développer une gestion avancée des données périmées pour la future collecte optionnelle
 
 **Terminé quand :** les observations synthétiques persistent et l'interface reflète les changements.
 
@@ -52,4 +53,4 @@ Les étapes ne sont pas liées à une date fixe. Chaque phase doit être validé
 
 ## Première session de développement
 
-Le prototype comprend douze appareils fictifs et une simulation déterministe. La prochaine session peut préparer l'API et les tests de son contrat.
+Le prototype comprend douze appareils fictifs et une simulation déterministe. L'API locale et SQLite sont également implémentées et testées. La prochaine session peut étendre les alertes locales ou préparer un import manuel de données explicitement autorisées.

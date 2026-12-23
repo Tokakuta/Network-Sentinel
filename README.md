@@ -1,23 +1,20 @@
 <div align="center">
   <img src="assets/banner.svg" alt="Network Sentinel — Local network observability" width="100%" />
 
-  <h3>Discover. Visualize. Understand.</h3>
   <p>Un projet de supervision locale pour visualiser les équipements de son réseau, leur disponibilité et leurs changements d'état.</p>
 
-  ![Status](https://img.shields.io/badge/STATUS-IN%20DESIGN-49D7F2?style=for-the-badge)
-  ![Demo first](https://img.shields.io/badge/MODE-DEMO%20FIRST-44D7A8?style=for-the-badge)
-  ![Scope](https://img.shields.io/badge/SCOPE-LOCAL-28324A?style=for-the-badge)
+  ![Status](https://img.shields.io/badge/status-in%20design-93b9ff?style=flat-square) ![Mode](https://img.shields.io/badge/mode-demo%20first-66758a?style=flat-square)
 
-  <a href="#-aperçu"><b>Aperçu</b></a> ·
-  <a href="#-fonctionnalités"><b>Fonctionnalités</b></a> ·
-  <a href="#-architecture"><b>Architecture</b></a> ·
-  <a href="#-documentation"><b>Documentation</b></a> ·
-  <a href="#-roadmap"><b>Roadmap</b></a>
+  <a href="#aperçu"><b>Aperçu</b></a> ·
+  <a href="#fonctionnalités"><b>Fonctionnalités</b></a> ·
+  <a href="#architecture"><b>Architecture</b></a> ·
+  <a href="#documentation"><b>Documentation</b></a> ·
+  <a href="#roadmap"><b>Roadmap</b></a>
 </div>
 
 ---
 
-## ◈ Aperçu
+## Aperçu
 
 <div align="center">
   <img src="assets/dashboard-concept.svg" alt="Maquette du tableau de bord Network Sentinel, sur données fictives" width="100%"/>
@@ -29,7 +26,7 @@ Network Sentinel est un projet de développement full-stack et de cybersécurit�
 > [!NOTE]
 > Le projet est actuellement en phase de conception. Les fonctionnalités et technologies présentées sont prévues, pas encore implémentées. Le premier prototype fonctionne exclusivement avec des données synthétiques, sans scan de réseau.
 
-## ◈ Fonctionnalités
+## Fonctionnalités
 
 | Module | Description |
 | :--- | :--- |
@@ -40,16 +37,16 @@ Network Sentinel est un projet de développement full-stack et de cybersécurit�
 | **Alertes locales** | Notifications de changement significatif, à développer. |
 | **Mode démo** | Jeu de données fictives, indépendant du réseau réel. |
 
-## ◈ Architecture
+## Architecture
 
 <div align="center">
 
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![TypeScript](https://img.shields.io/badge/TypeScript-20232A?style=for-the-badge&logo=typescript&logoColor=3178C6)
-![Python](https://img.shields.io/badge/Python-20232A?style=for-the-badge&logo=python&logoColor=FFD43B)
-![FastAPI](https://img.shields.io/badge/FastAPI-20232A?style=for-the-badge&logo=fastapi&logoColor=009688)
-![SQLite](https://img.shields.io/badge/SQLite-20232A?style=for-the-badge&logo=sqlite&logoColor=61DAFB)
-![Docker](https://img.shields.io/badge/Docker-20232A?style=for-the-badge&logo=docker&logoColor=2496ED)
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-20232A?style=flat-square&logo=typescript&logoColor=3178C6)
+![Python](https://img.shields.io/badge/Python-20232A?style=flat-square&logo=python&logoColor=FFD43B)
+![FastAPI](https://img.shields.io/badge/FastAPI-20232A?style=flat-square&logo=fastapi&logoColor=009688)
+![SQLite](https://img.shields.io/badge/SQLite-20232A?style=flat-square&logo=sqlite&logoColor=61DAFB)
+![Docker](https://img.shields.io/badge/Docker-20232A?style=flat-square&logo=docker&logoColor=2496ED)
 
 </div>
 
@@ -66,7 +63,7 @@ flowchart LR
 
 La séparation entre les données, les services et l'interface permet de construire et tester toute la démo avant toute collecte réelle.
 
-## ◈ Documentation
+## Documentation
 
 | Document | Contenu |
 | :--- | :--- |
@@ -76,7 +73,7 @@ La séparation entre les données, les services et l'interface permet de constru
 | [**Roadmap**](docs/roadmap.md) | Phases de développement, tâches et validations. |
 | [**Sécurité**](docs/securite.md) | Autorisations, confidentialité et limites. |
 
-## ◈ Roadmap
+## Roadmap
 
 - [x] Conception et documentation
 - [x] Identité visuelle et maquette du tableau de bord
@@ -90,13 +87,13 @@ La séparation entre les données, les services et l'interface permet de constru
 
 > Aucun guide d'installation n'est encore fourni : l'application n'est pas implémentée.
 
-## ◈ Sécurité et utilisation responsable
+## Sécurité et utilisation responsable
 
 Network Sentinel est réservé aux réseaux et environnements de test pour lesquels l'utilisateur dispose d'une autorisation explicite. Le mode démo ne doit nécessiter aucun scan réseau. Aucune donnée privée, adresse réelle ou clé d'accès ne doit être publiée dans le dépôt. Voir [Sécurité](docs/securite.md).
 
-## ◈ Inspirations
+## Inspirations
 
-La présentation du projet s'inspire de la structure documentaire de [Uptime Kuma](https://github.com/louislam/uptime-kuma) et [Netdata](https://github.com/netdata/netdata). L'identité visuelle et les maquettes Network Sentinel sont propres à ce projet.
+La présentation du projet s'inspire de la structure documentaire de [Uptime Kuma](https://github.com/louislam/uptime-kuma) et [Netdata](https://github.com/netdata/netdata). Les principes de hiérarchie visuelle, d’usage des couleurs et de visualisation suivent les [recommandations Grafana](https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/best-practices/). L'identité visuelle et les maquettes Network Sentinel sont propres à ce projet.
 
 ---
 

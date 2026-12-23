@@ -3,7 +3,7 @@
 
   <p>Un projet de supervision locale pour visualiser les équipements de son réseau, leur disponibilité et leurs changements d'état.</p>
 
-  ![Status](https://img.shields.io/badge/status-demo%20prototype-93b9ff?style=flat-square) ![Mode](https://img.shields.io/badge/mode-demo%20first-66758a?style=flat-square)
+  ![Status](https://img.shields.io/badge/status-demo%20prototype-93b9ff?style=flat-square) ![Mode](https://img.shields.io/badge/mode-demo%20first-66758a?style=flat-square) ![License](https://img.shields.io/badge/license-MIT-66758a?style=flat-square)
 
   <a href="#aperçu"><b>Aperçu</b></a> ·
   <a href="#fonctionnalités"><b>Fonctionnalités</b></a> ·
@@ -112,6 +112,13 @@ Les tests de logique, la compilation et les parcours navigateur ordinateur/mobil
 ## Sécurité et utilisation responsable
 
 Network Sentinel est réservé aux réseaux et environnements de test pour lesquels l'utilisateur dispose d'une autorisation explicite. Le mode démo ne doit nécessiter aucun scan réseau. Aucune donnée privée, adresse réelle ou clé d'accès ne doit être publiée dans le dépôt. Voir [Sécurité](docs/securite.md).
+
+## Sécurité du dépôt et licence
+
+- [Politique de sécurité](SECURITY.md) : périmètre et signalement responsable.
+- [Dependabot](.github/dependabot.yml) : recherche hebdomadaire des mises à jour npm et GitHub Actions, sous forme de pull requests.
+- [CI](.github/workflows/ci.yml) : tests et compilation lors des modifications du code.
+- [Licence MIT](LICENSE) : réutilisation et modification autorisées selon ses conditions. Le dépôt reste privé.
 
 ## Inspirations
 

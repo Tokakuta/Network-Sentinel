@@ -2,19 +2,19 @@
 
 ## Style visuel proposé
 
-Interface sombre et sobre de supervision : fond anthracite, surfaces légèrement plus claires, accent bleu discret pour les actions, couleurs réservées aux états. Typographie système, monospace pour les adresses et les identifiants. Pas de dégradés, de lueurs, d'ornements ni d'emojis décoratifs. Le [concept visuel](../assets/dashboard-concept.svg) présente le design actualisé.
+Interface sombre et sobre de supervision : fond presque noir, surfaces légèrement plus claires, accent bleu pervenche discret pour les actions, couleurs réservées aux états. Typographie système, monospace pour les adresses et les identifiants. Pas de dégradés, de lueurs, d'ornements ni d'emojis décoratifs. Le [concept visuel](../assets/dashboard-concept.svg) présente le design actualisé.
 
 | Token | Valeur proposée | Usage |
 |---|---|---|
-| background | #11151B | Fond général |
-| surface | #151A21 | Cartes |
-| border | #303844 | Séparateurs |
-| text | #E9EDF3 | Texte principal |
-| muted | #9BA6B7 | Texte secondaire |
-| accent | #93B9FF | Actions et liens |
-| online | #71C49A | En ligne |
-| offline | #E5AF78 | Hors ligne |
-| unknown | #A1ABB9 | Inconnu |
+| background | #101113 | Fond général |
+| surface | #141517 | Cartes |
+| border | #26282C | Séparateurs |
+| text | #ECEEF0 | Texte principal |
+| muted | #989BA3 | Texte secondaire |
+| accent | #9AAFFF | Actions et liens |
+| online | #8CDFA9 | En ligne |
+| offline | #E6AF78 | Hors ligne |
+| unknown | #9CA3AF | Inconnu |
 
 Contraste à vérifier au prototype. Les statuts associent une couleur, un pictogramme et un libellé.
 
@@ -24,28 +24,7 @@ Contraste à vérifier au prototype. Les statuts associent une couleur, un picto
 
 La vue privilégie les métriques principales avant les détails, avec des axes et unités sur le graphique. [Référence : bonnes pratiques Grafana](https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/best-practices/).
 
-```text
-┌─────────────────────────────────────────────────────────────┐
-│ ◈ NETWORK SENTINEL               MODE DÉMO ●    Paramètres │
-├───────────────┬─────────────────────────────────────────────┤
-│ Dashboard     │ Vue d'ensemble       Actualisation simulée  │
-│ Appareils     │                                             │
-│ Activité      │ [ 12 Appareils ] [ 8 En ligne ]              │
-│ Paramètres    │ [  2 Hors ligne] [ 2 Inconnus ]              │
-│               │                                             │
-│               │ Évolution                     Aujourd'hui   │
-│               │ ▂▃▃▅▆▅▇▇▆▇                                 │
-│               │                                             │
-│               │ Appareils récents          Voir tout →      │
-│               │ Nom          Statut          Observation    │
-│               │ Router Lab   ● En ligne      Il y a 1 min   │
-│               │ Laptop Demo  ● En ligne      Il y a 2 min   │
-│               │ Printer Lab  ○ Inconnu       Jamais          │
-│               │                                             │
-│               │ Derniers événements                         │
-│               │ 15:10 • Laptop Demo disponible              │
-└───────────────┴─────────────────────────────────────────────┘
-```
+La navigation principale est horizontale. Les quatre indicateurs sont regroupés sans cartes individuelles : total, en ligne, hors ligne et inconnus. Le graphique de disponibilité occupe la largeur du contenu, avec une courbe lissée illustrant des observations horaires, un axe de temps, un axe du nombre d'appareils et un point de lecture sur la dernière observation. Le tableau des appareils récents termine la vue.
 
 Données volontairement fictives. Les compteurs ne distinguent pas « inconnu » et « hors ligne » à tort : seul un changement de statut confirmé devient un événement.
 
@@ -75,6 +54,6 @@ Affichage du mode, paramètres de la démo, thème et réinitialisation. Une fut
 ## Comportements à prévoir
 
 - Chargement, erreur, liste vide, absence de données récentes.
-- Sur mobile, barre de navigation inférieure ou menu compact.
+- Sur mobile, navigation compacte, indicateurs en grille 2 × 2, graphique adaptatif et tableau transformé en liste.
 - Navigation clavier, focus visible, graphiques accompagnés d'une description textuelle.
 - Aucun bouton de scan réel dans le MVP.

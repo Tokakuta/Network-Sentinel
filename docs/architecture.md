@@ -59,7 +59,7 @@ Network-Sentinel/
 └── .gitignore
 ```
 
-Les répertoires de code ne sont pas encore créés. L'objectif est de séparer interface, API, règles métier, stockage et fournisseur de données.
+Le répertoire frontend est implémenté pour le mode de démonstration. L'API, le backend et les fournisseurs réels restent à développer. Le modèle et les règles de simulation sont isolés dans frontend/src/model.ts et testés.
 
 ## Tests
 

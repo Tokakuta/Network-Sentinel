@@ -6,16 +6,17 @@ Les étapes ne sont pas liées à une date fixe. Chaque phase doit être validé
 
 - [x] Créer le dépôt privé
 - [x] Documenter le périmètre, la sécurité, l'architecture et la maquette
-- [ ] Valider le design et les outils avec le propriétaire
-- [ ] Définir les données fictives et les scénarios
+- [x] Valider le design minimaliste avec le propriétaire
+- [x] Définir les données fictives et les scénarios
 
 ## Phase 1 — Prototype interface (sans réseau)
 
-- [ ] Initialiser React + TypeScript
-- [ ] Créer les tokens de design et les composants (cartes, badges, tableau)
-- [ ] Construire le dashboard avec données fictives
-- [ ] Créer la liste, la fiche appareil et la timeline
-- [ ] Adapter le rendu au mobile et au clavier
+- [x] Initialiser React + TypeScript
+- [x] Créer les tokens de design et les composants (indicateurs, badges, tableau)
+- [x] Construire le dashboard avec données fictives
+- [x] Créer la liste, la fiche appareil et la timeline
+- [x] Adapter le rendu au mobile et prévoir des contrôles clavier
+- [x] Vérifier le parcours navigateur, la simulation, les filtres et la persistance locale
 
 **Terminé quand :** les pages sont navigables, les états vides et erreurs sont gérés, aucun accès réseau réel n'est requis.
 
@@ -51,4 +52,4 @@ Les étapes ne sont pas liées à une date fixe. Chaque phase doit être validé
 
 ## Première session de développement
 
-Lancer uniquement le prototype de dashboard avec une douzaine d'appareils fictifs. L'objectif est un écran fonctionnel et présentable, non une collecte réelle.
+Le prototype comprend douze appareils fictifs et une simulation déterministe. La prochaine session peut préparer l'API et les tests de son contrat.

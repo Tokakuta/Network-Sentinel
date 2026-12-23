@@ -1,0 +1,6 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createDemo,advanceDemo,summary,filterDevices} from '../src/model.ts';
+test('demo inventory is deterministic, synthetic and consistent',()=>{const d=createDemo();assert.deepEqual(summary(d.devices),{online:8,offline:2,unknown:2});assert.equal(d.history.at(-1)?.online,8);assert.equal(d.devices.length,12);assert.ok(d.devices.every(x=>x.address===null||x.address.startsWith('192.0.2.')));assert.deepEqual(d,createDemo());});
+test('filters combine text and status',()=>{const d=createDemo();assert.equal(filterDevices(d.devices,'server','offline').length,2);assert.equal(filterDevices(d.devices,'not a device','all').length,0);assert.equal(filterDevices(d.devices,'','unknown').length,2);});
+test('advancing creates one event, maintains counts and rolling history',()=>{let d=createDemo();for(let i=0;i<60;i++){const old=d;d=advanceDemo(d);assert.equal(d.history.length,9);assert.equal(d.history.at(-1)?.online,summary(d.devices).online);assert.equal(d.devices.length,12);assert.equal(d.events[0].id,d.tick);assert.notEqual(d.events[0].from,d.events[0].to);assert.equal(d.devices.filter((x,j)=>x.status!==old.devices[j].status).length,1);assert.ok(d.events.length<=30);}});

@@ -3,7 +3,7 @@
 
   <p>Un projet de supervision locale pour visualiser les équipements de son réseau, leur disponibilité et leurs changements d'état.</p>
 
-  ![Status](https://img.shields.io/badge/status-in%20design-93b9ff?style=flat-square) ![Mode](https://img.shields.io/badge/mode-demo%20first-66758a?style=flat-square)
+  ![Status](https://img.shields.io/badge/status-demo%20prototype-93b9ff?style=flat-square) ![Mode](https://img.shields.io/badge/mode-demo%20first-66758a?style=flat-square)
 
   <a href="#aperçu"><b>Aperçu</b></a> ·
   <a href="#fonctionnalités"><b>Fonctionnalités</b></a> ·
@@ -17,14 +17,14 @@
 ## Aperçu
 
 <div align="center">
-  <img src="assets/dashboard-concept.svg" alt="Maquette du tableau de bord Network Sentinel, sur données fictives" width="100%"/>
-  <p><em>Concept visuel du dashboard • données fictives • interface pas encore implémentée.</em></p>
+  <img src="assets/desktop-demo.webp" alt="Capture réelle du prototype Network Sentinel, sur données fictives" width="100%"/>
+  <p><em>Capture du prototype interactif, testée sur navigateur avec données fictives.</em></p>
 </div>
 
 Network Sentinel est un projet de développement full-stack et de cybersécurité défensive : une interface centralisée pour connaître les équipements d'un réseau personnel ou d'un laboratoire autorisé, suivre leur disponibilité et explorer leur historique.
 
 > [!NOTE]
-> Le projet est actuellement en phase de conception. Les fonctionnalités et technologies présentées sont prévues, pas encore implémentées. Le premier prototype fonctionne exclusivement avec des données synthétiques, sans scan de réseau.
+> Le prototype front-end fonctionne exclusivement avec des données synthétiques, sans scan de réseau. L'API Python, SQLite et la collecte locale ne sont pas encore implémentées.
 
 ## Fonctionnalités
 
@@ -34,7 +34,7 @@ Network Sentinel est un projet de développement full-stack et de cybersécurit�
 | **Inventaire** | Liste des dispositifs, recherche, catégories et filtres de statut. |
 | **Fiches appareils** | Métadonnées, dernière observation, notes et historique. |
 | **Activité** | Chronologie des changements d'état. |
-| **Alertes locales** | Notifications de changement significatif, à développer. |
+| **Alertes locales** | Notifications de changement significatif, à développer après le prototype. |
 | **Mode démo** | Jeu de données fictives, indépendant du réseau réel. |
 
 ## Architecture
@@ -50,7 +50,7 @@ Network Sentinel est un projet de développement full-stack et de cybersécurit�
 
 </div>
 
-Stack proposée : React + TypeScript pour l'interface, Python + FastAPI pour l'API, SQLite pour les données locales. Tests avec pytest et tests d'interface ; Docker Compose envisagé après le MVP.
+Prototype actuel : React + TypeScript, Vite et stockage local dans le navigateur. Stack prévue ensuite : Python + FastAPI, SQLite, tests API avec pytest et Docker Compose éventuel.
 
 ```mermaid
 flowchart LR
@@ -77,15 +77,37 @@ La séparation entre les données, les services et l'interface permet de constru
 
 - [x] Conception et documentation
 - [x] Identité visuelle et maquette du tableau de bord
-- [ ] Prototype de l'interface sur données fictives
+- [x] Prototype de l'interface sur données fictives
 - [ ] API locale et stockage SQLite
-- [ ] Historique et alertes de démonstration
+- [x] Historique et événements simulés côté interface
+- [ ] Alertes et persistance côté serveur
 - [ ] Étude d'une collecte locale autorisée, optionnelle
 - [ ] Tests, documentation de lancement et démo portfolio
 
-**Prochaine étape :** construire le dashboard et sa navigation avec des données fictives.
+**Prochaine étape :** implémenter l'API locale et le stockage SQLite, en conservant le mode démo par défaut.
 
-> Aucun guide d'installation n'est encore fourni : l'application n'est pas implémentée.
+## Lancer le prototype
+
+Prérequis : Node.js 22.12+ et npm.
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+Ouvrir l'adresse locale affichée par Vite. Aucun serveur externe ni accès réseau local n'est requis par l'application. Les dépendances npm sont nécessaires à l'installation.
+
+### Vérifier
+
+```bash
+npm test
+npm run build
+npx playwright install chromium
+npm run test:browser
+```
+
+Les tests de logique, la compilation et les parcours navigateur ordinateur/mobile ont été vérifiés. Les captures correspondent au prototype exécuté avec des données synthétiques. [Voir la capture mobile](assets/mobile-demo.webp).
 
 ## Sécurité et utilisation responsable
 

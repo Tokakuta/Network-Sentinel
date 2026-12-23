@@ -24,6 +24,8 @@ Contraste à vérifier au prototype. Les statuts associent une couleur, un picto
 
 La vue privilégie les métriques principales avant les détails, avec des axes et unités sur le graphique. [Référence : bonnes pratiques Grafana](https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/best-practices/).
 
+Le prototype interactif suit cette direction. [Capture ordinateur](../assets/desktop-demo.webp) · [Capture mobile](../assets/mobile-demo.webp).
+
 La navigation principale est horizontale. Les quatre indicateurs sont regroupés sans cartes individuelles : total, en ligne, hors ligne et inconnus. Le graphique de disponibilité occupe la largeur du contenu, avec une courbe lissée illustrant des observations horaires, un axe de temps, un axe du nombre d'appareils et un point de lecture sur la dernière observation. Le tableau des appareils récents termine la vue.
 
 Données volontairement fictives. Les compteurs ne distinguent pas « inconnu » et « hors ligne » à tort : seul un changement de statut confirmé devient un événement.

@@ -1,0 +1,71 @@
+# Architecture et modèle de données
+
+## Proposition
+
+```mermaid
+flowchart LR
+    UI[Interface React / TypeScript] --> API[API locale Python / FastAPI]
+    API --> Service[Services métier]
+    Service --> DB[(SQLite)]
+    Demo[Fournisseur de données fictives] --> Service
+    Local[Collecte locale future et optionnelle] -. autorisation explicite .-> Service
+```
+
+Le mode démonstration est indépendant de la future collecte. Les services métier consomment des observations normalisées ; ils ne supposent pas qu'une réponse absente correspond à un appareil éteint. L'interface affiche la provenance et la fraîcheur des données.
+
+## Modèle proposé
+
+| Entité | Champs essentiels |
+|---|---|
+| Device | id, display_name, category, address_label, source, notes, created_at |
+| Observation | id, device_id, observed_at, state, source |
+| Event | id, device_id, occurred_at, previous_state, new_state, summary |
+| Settings | mode, theme, demo_seed |
+
+États : `online`, `offline`, `unknown`. La dernière observation est calculée ou mise à jour lors de chaque observation valide. Horodatages stockés en UTC et convertis par l'interface.
+
+Les noms, adresses et identifiants de démo doivent être entièrement synthétiques, distincts des données réelles de l'utilisateur.
+
+## API proposée (locale, MVP)
+
+| Méthode et route | Utilité |
+|---|---|
+| GET /api/health | Vérification de l'application |
+| GET /api/summary | Compteurs et fraîcheur |
+| GET /api/devices | Liste, recherche, filtres |
+| GET /api/devices/{id} | Fiche |
+| PATCH /api/devices/{id} | Notes ou libellé personnalisé |
+| GET /api/devices/{id}/observations | Historique |
+| GET /api/events | Événements |
+| POST /api/demo/reset | Réinitialisation des seules données fictives |
+| POST /api/demo/advance | Simulation d'un nouvel état |
+
+## Organisation future du code
+
+```text
+Network-Sentinel/
+├── README.md
+├── docs/
+├── frontend/
+│   ├── src/components/
+│   ├── src/pages/
+│   └── src/services/
+├── backend/
+│   ├── app/api/
+│   ├── app/models/
+│   ├── app/services/
+│   └── app/providers/
+├── tests/
+└── .gitignore
+```
+
+Les répertoires de code ne sont pas encore créés. L'objectif est de séparer interface, API, règles métier, stockage et fournisseur de données.
+
+## Tests
+
+- Le fournisseur démo produit un scénario reproductible.
+- Le total des appareils correspond aux états agrégés.
+- Les observations identiques ne génèrent pas d'événements en double.
+- Le mode démo n'appelle aucun fournisseur réel.
+- L'API valide les entrées et réagit proprement aux identifiants inconnus.
+- Une erreur de collecte future ne doit pas transformer automatiquement tous les appareils en « hors ligne ».

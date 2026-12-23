@@ -32,7 +32,8 @@ Network Sentinel est un projet de développement full-stack et de cybersécurit�
 | :--- | :--- |
 | **Dashboard** | Vue d'ensemble, courbe lissée, alertes non acquittées, dernière activité et simulation en direct. |
 | **Inventaire** | Liste des dispositifs de démo, latence simulée, recherche, tri, filtres et import manuel séparé. |
-| **Fiches appareils** | Métadonnées, dernière observation, notes et historique. |
+| **Carte interactive** | Vue logique par catégories, filtres d’état, latence simulée et accès aux fiches. |
+| **Fiches appareils** | Métadonnées, dernière observation, notes et historique récent des changements d’état. |
 | **Activité** | Chronologie des changements d'état. |
 | **Alertes locales** | Centre d’alertes, règles activables, seuil de latence ajustable et acquittement. |
 | **Mode démo** | Jeu de données fictives, indépendant du réseau réel. |
@@ -41,6 +42,14 @@ Network Sentinel est un projet de développement full-stack et de cybersécurit�
 ## Simulation interactive
 
 Sur l'accueil, **Start live demo** lance une évolution automatique et **Pause simulation** l'arrête. Choisir un intervalle de 2, 5 ou 10 secondes; les heures affichées sont fictives. On peut toujours avancer manuellement, et la simulation s'arrête si l'on quitte l'accueil ou que l'onglet n'est plus visible. Les compteurs d'alertes et la dernière activité mènent directement aux écrans de détails.
+
+## Carte interactive
+
+<div align="center">
+  <img src="assets/map-demo.webp" alt="Carte de l'inventaire synthétique par catégories" width="100%"/>
+</div>
+
+L’onglet **Map** regroupe les équipements par catégorie. Les statuts sont identifiables par couleur et libellé, et les appareils sont recherchables. Un clic ouvre la fiche et les huit derniers changements d’état disponibles. Les liens ne représentent que l’appartenance à des groupes, pas une topologie physique mesurée. [Voir la carte sur mobile](assets/map-mobile-demo.webp).
 
 ## Centre d'alertes
 
@@ -110,6 +119,7 @@ La séparation entre les données, les services et l'interface permet de constru
 - [x] Centre d’alertes locales et règles personnalisables
 - [x] Import CSV manuel, validation, dédoublonnage et stockage séparé
 - [x] Tri des appareils, latence visible, exports CSV et JSON
+- [x] Carte logique interactive et historique récent par appareil
 - [ ] Étude éventuelle d'une collecte locale autorisée
 - [ ] Tests, documentation de lancement et démo portfolio
 
@@ -160,7 +170,7 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-Pour le backend, installer `backend/requirements-dev.txt` dans l'environnement virtuel puis exécuter `python -m pytest` depuis `backend/`. Le parcours intégré `npm run test:api-browser` vérifie également la persistance SQLite après redémarrage du serveur (nécessite l'environnement Python et Chromium Playwright). Les 12 tests de logique JavaScript/TypeScript, 10 tests API, les deux compilations et les parcours navigateur ordinateur/mobile ont été vérifiés. Les captures correspondent au prototype exécuté avec des données synthétiques. [Voir la capture mobile](assets/mobile-demo.webp).
+Pour le backend, installer `backend/requirements-dev.txt` dans l'environnement virtuel puis exécuter `python -m pytest` depuis `backend/`. Le parcours intégré `npm run test:api-browser` vérifie également la persistance SQLite après redémarrage du serveur (nécessite l'environnement Python et Chromium Playwright). Les 14 tests de logique JavaScript/TypeScript, 11 tests API, les deux compilations et les parcours navigateur ordinateur/mobile ont été vérifiés. Les captures correspondent au prototype exécuté avec des données synthétiques. [Voir la capture mobile](assets/mobile-demo.webp).
 
 ## Sécurité et utilisation responsable
 

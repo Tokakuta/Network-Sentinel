@@ -80,7 +80,7 @@ class Database:
     def _state(self, db):
         devices=[self.device(row) for row in db.execute('SELECT * FROM devices ORDER BY position')]
         history=[{'time':label(row['observed_at']),'online':row['online']} for row in db.execute('SELECT * FROM history ORDER BY tick')]
-        events=[{'id':row['id'],'time':label(row['occurred_at']),'device':row['device_name'],'from':row['previous_state'],'to':row['new_state']} for row in db.execute('SELECT * FROM events ORDER BY id DESC')]
+        events=[{'id':row['id'],'time':label(row['occurred_at']),'device':row['device_name'],'deviceId':row['device_id'],'from':row['previous_state'],'to':row['new_state']} for row in db.execute('SELECT * FROM events ORDER BY id DESC')]
         tick=int(db.execute("SELECT value FROM settings WHERE key='tick'").fetchone()[0])
         rules=[{'kind':row['kind'],'enabled':bool(row['enabled']),'thresholdMs':row['threshold_ms']} for row in db.execute('SELECT * FROM alert_rules ORDER BY rowid')]
         alerts=[{'id':row['id'],'kind':row['kind'],'deviceId':row['device_id'],'device':row['device_name'],'time':label(row['occurred_at']),'valueMs':row['value_ms'],'acknowledged':bool(row['acknowledged'])} for row in db.execute('SELECT * FROM alerts ORDER BY id DESC')]

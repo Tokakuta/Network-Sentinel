@@ -93,3 +93,12 @@ def test_direct_offline_recovery_and_ack_all(tmp_path):
     c=client(tmp_path/'demo.sqlite3');s=c.post('/api/demo/advance?scenario=offline').json();assert s['alerts'][0]['kind']=='offline' and sum(d['status']=='offline' for d in s['devices'])==3
     s=c.post('/api/demo/advance?scenario=recover').json();assert sum(d['status']=='online' for d in s['devices'])==8
     c.post('/api/demo/advance?scenario=latency');s=c.post('/api/alerts/acknowledge-all').json();assert s['alerts'] and all(a['acknowledged'] for a in s['alerts'])
+
+
+def test_status_history_keeps_stable_device_identity(tmp_path):
+    p=tmp_path/'history.sqlite3'; c=client(p)
+    c.patch('/api/devices/demo-3',json={'name':'Renamed server'})
+    state=c.post('/api/demo/advance').json()
+    assert [e['deviceId'] for e in state['events']]==['demo-3','demo-3']
+    assert [e['device'] for e in state['events']]==['Renamed server','Media server']
+    assert client(p).get('/api/events').json()==state['events']

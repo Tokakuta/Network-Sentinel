@@ -32,6 +32,12 @@ La navigation principale est horizontale. Le contrôle de simulation automatique
 
 Données volontairement fictives. Les compteurs ne distinguent pas « inconnu » et « hors ligne » à tort : seul un changement de statut confirmé devient un événement.
 
+## Carte logique interactive
+
+![Carte des catégories et appareils](../assets/map-demo.webp)
+
+La vue **Map** présente les groupes reliés au workspace de démonstration. La couleur et le texte indiquent l’état; chaque nœud affiche l’adresse fictive et la latence simulée. Recherche et filtres modifient la carte, et un clic ouvre la fiche avec l’historique des huit derniers changements d’état disponibles. Les identifiants stables relient les nouveaux événements même après renommage. Les liens symbolisent les catégories, jamais des connexions physiques détectées. [Capture mobile](../assets/map-mobile-demo.webp).
+
 ## 2. Page Appareils
 
 - Barre de recherche : nom, catégorie, libellé d'adresse fictive.
@@ -50,7 +56,7 @@ Un onglet distinct dans la page Appareils propose la sélection ou la saisie man
 
 - En-tête : nom, catégorie, statut et dernière observation.
 - Métadonnées : origine des données, identifiant interne, adresse si connue.
-- Historique : observations horodatées et changements d'état.
+- Historique : huit derniers changements d'état disponibles, liés par identifiant stable.
 - Notes et nom personnalisé.
 - Message clair lorsque les données sont absentes ou périmées.
 

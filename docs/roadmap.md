@@ -30,6 +30,7 @@ Les étapes ne sont pas liées à une date fixe. Chaque phase doit être validé
 - [x] Implémenter les alertes locales, le seuil personnalisable et l'acquittement
 - [x] Ajouter les scénarios ciblés panne/rétablissement et le mode de simulation automatique
 - [x] Ajouter le résumé d'alertes, la dernière activité et les filtres dédiés
+- [x] Carte logique interactive par catégories et historique récent par appareil
 - [x] Tester les règles désactivées et la persistance des alertes après redémarrage
 - [ ] Développer une gestion avancée des données périmées pour la future collecte optionnelle
 

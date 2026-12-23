@@ -37,6 +37,12 @@ Données volontairement fictives. Les compteurs ne distinguent pas « inconnu »
 - Tableau : nom, catégorie, adresse (si autorisée), statut, dernière observation, action « Détails ».
 - Vue mobile : cartes empilées, filtres dans un panneau.
 
+### Inventaire importé
+
+![Capture de l'inventaire](../assets/inventory-demo.webp)
+
+Un onglet distinct dans la page Appareils propose la sélection ou la saisie manuelle d'un CSV, une prévisualisation et la confirmation de l'autorisation. Les données importées sont recherchables, supprimables, et toujours marquées « Unknown ». Elles sont exclues des compteurs et alertes de démonstration.
+
 ## 3. Fiche appareil
 
 - En-tête : nom, catégorie, statut et dernière observation.

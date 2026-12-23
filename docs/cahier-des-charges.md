@@ -22,6 +22,8 @@ Créer une application de supervision locale permettant de comprendre quels équ
 | F09 | Consulter les alertes | Liste, filtre non acquitté, détail du type et de la valeur. |
 | F10 | Personnaliser les règles | Désactivation par règle, seuil de 10 à 1 000 ms pour la latence. |
 | F11 | Simuler les trois scénarios | Changement d'état, latence fictive et nouvel appareil synthétique. |
+| F12 | Importer un inventaire autorisé | CSV local, prévisualisation, données minimales, consentement et dédoublonnage. |
+| F13 | Gérer l'inventaire importé | Recherche et suppression; aucun effet de la réinitialisation de la démo. |
 
 ## 3. Exigences non fonctionnelles
 

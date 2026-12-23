@@ -9,6 +9,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from .database import Database
+from .inventory import InventoryImport,InventoryRemove,InventoryClear
 
 Status=Literal['online','offline','unknown']
 RuleKind=Literal['offline','latency','discovery']
@@ -37,6 +38,10 @@ def create_app(db_path: str|Path|None=None, *, serve_frontend: bool=True) -> Fas
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=['127.0.0.1','localhost','testserver'])
     @app.middleware('http')
     async def restrict_mutations(request: Request,call_next):
+        if request.url.path=='/api/inventory/import':
+            length=request.headers.get('content-length')
+            if length and (not length.isdecimal() or int(length)>320*1024):
+                return JSONResponse({'detail':'Inventory request exceeds the size limit'},status_code=413)
         # No CORS. Reject browser mutations from unrelated origins, including an opaque Origin.
         if request.method not in ('GET','HEAD','OPTIONS'):
             origin=request.headers.get('origin')
@@ -99,6 +104,18 @@ def create_app(db_path: str|Path|None=None, *, serve_frontend: bool=True) -> Fas
     def advance(scenario:Scenario='status'): return database.advance(scenario)
     @app.post('/api/demo/reset')
     def reset(): return database.reset()
+    @app.get('/api/inventory')
+    def inventory(): return database.inventory()
+    @app.post('/api/inventory/import')
+    def import_inventory(payload:InventoryImport):
+        try:return database.import_inventory(payload.records)
+        except ValueError as exc:raise HTTPException(422,str(exc)) from exc
+    @app.post('/api/inventory/remove')
+    def remove_inventory(payload:InventoryRemove):return database.remove_inventory(payload.key)
+    @app.post('/api/inventory/clear')
+    def clear_inventory(payload:InventoryClear):
+        if not payload.confirm:raise HTTPException(422,'Confirm inventory removal')
+        return database.clear_inventory()
     # The API build can be served by the same localhost process, without CORS.
     dist=Path(__file__).resolve().parents[2]/'frontend'/'dist'
     if serve_frontend and dist.is_dir(): app.mount('/',StaticFiles(directory=dist,html=True),name='frontend')

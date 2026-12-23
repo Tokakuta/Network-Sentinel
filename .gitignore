@@ -21,3 +21,11 @@ frontend/*-demo.webp
 
 frontend/alerts-demo.png
 frontend/alerts-demo.webp
+
+frontend/inventory-demo.png
+frontend/inventory-demo.webp
+
+# Local inventory files must not be committed
+*.csv
+!examples/inventory-example.csv
+imports/

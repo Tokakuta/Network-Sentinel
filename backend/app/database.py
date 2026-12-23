@@ -35,6 +35,7 @@ class Database:
                 'CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY,value TEXT NOT NULL)',
                 'CREATE TABLE IF NOT EXISTS alert_rules (kind TEXT PRIMARY KEY, enabled INTEGER NOT NULL, threshold_ms INTEGER)',
                 'CREATE TABLE IF NOT EXISTS alerts (id INTEGER PRIMARY KEY, kind TEXT NOT NULL, device_id TEXT NOT NULL REFERENCES devices(id), device_name TEXT NOT NULL, occurred_at TEXT NOT NULL, value_ms INTEGER, acknowledged INTEGER NOT NULL DEFAULT 0)',
+                'CREATE TABLE IF NOT EXISTS manual_inventory (key TEXT PRIMARY KEY, name TEXT NOT NULL, category TEXT NOT NULL, address TEXT, notes TEXT NOT NULL)',
             ): db.execute(stmt)
             columns={r['name'] for r in db.execute('PRAGMA table_info(devices)')}
             if 'latency_ms' not in columns:
@@ -161,3 +162,28 @@ class Database:
         with self.connect(write=True) as db:
             self._seed(db)
             return self._state(db)
+
+    @staticmethod
+    def _inventory(db):
+        return [dict(row) for row in db.execute('SELECT key,name,category,address,notes FROM manual_inventory ORDER BY rowid')]
+
+    def inventory(self):
+        with self.connect() as db:return self._inventory(db)
+
+    def import_inventory(self, records):
+        from .inventory import MAX_INVENTORY
+        with self.connect(write=True) as db:
+            existing=self._inventory(db);keys={r['key'] for r in existing};added=[r for r in records if r.key() not in keys]
+            if len(existing)+len(added)>MAX_INVENTORY:raise ValueError(f'Inventory supports at most {MAX_INVENTORY} devices')
+            db.executemany('INSERT INTO manual_inventory(key,name,category,address,notes) VALUES(?,?,?,?,?)',[(r.key(),r.name,r.category,r.address,r.notes) for r in added])
+            return {'records':self._inventory(db),'added':len(added),'skipped':len(records)-len(added)}
+
+    def remove_inventory(self,key):
+        with self.connect(write=True) as db:
+            db.execute('DELETE FROM manual_inventory WHERE key=?',(key,))
+            return self._inventory(db)
+
+    def clear_inventory(self):
+        with self.connect(write=True) as db:
+            db.execute('DELETE FROM manual_inventory')
+            return self._inventory(db)

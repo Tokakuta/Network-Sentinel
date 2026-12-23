@@ -24,14 +24,14 @@
 Network Sentinel est un projet de développement full-stack et de cybersécurité défensive : une interface centralisée pour connaître les équipements d'un réseau personnel ou d'un laboratoire autorisé, suivre leur disponibilité et explorer leur historique.
 
 > [!NOTE]
-> Le MVP fonctionne exclusivement avec des données synthétiques, sans scan de réseau. Il propose deux modes : démo autonome dans le navigateur ou démo avec API FastAPI et persistance SQLite locales. La collecte réelle n'est pas implémentée.
+> Le MVP propose une démo entièrement synthétique et un inventaire manuel séparé (CSV fourni par l'utilisateur, uniquement pour des appareils autorisés). Il fonctionne dans le navigateur ou avec l'API FastAPI et SQLite locales. Aucune découverte de réseau ni mesure de latence réelle n'est implémentée.
 
 ## Fonctionnalités
 
 | Module | Description |
 | :--- | :--- |
 | **Dashboard** | Vue globale du parc, compteurs, tendances et événements récents. |
-| **Inventaire** | Liste des dispositifs, recherche, catégories et filtres de statut. |
+| **Inventaire** | Liste des dispositifs de démo, recherche, filtres et import manuel séparé. |
 | **Fiches appareils** | Métadonnées, dernière observation, notes et historique. |
 | **Activité** | Chronologie des changements d'état. |
 | **Alertes locales** | Centre d’alertes, règles activables, seuil de latence ajustable et acquittement. |
@@ -44,6 +44,14 @@ Network Sentinel est un projet de développement full-stack et de cybersécurit�
 </div>
 
 Les trois scénarios sont fictifs : changement d'état, dépassement du seuil de latence (10 à 1 000 ms) et nouvel appareil simulé. Chaque règle peut être désactivée. Les alertes peuvent être acquittées et filtrées; les paramètres persistent dans les deux modes. Aucun ping ni scan n'est exécuté.
+
+## Inventaire manuel
+
+<div align="center">
+  <img src="assets/inventory-demo.webp" alt="Capture réelle de l'import manuel avec deux appareils fictifs" width="100%"/>
+</div>
+
+Import CSV avec prévisualisation, validation, dédoublonnage et confirmation d'autorisation. Les données importées restent locales et isolées de la démo : elles sont toujours marquées comme inconnues, jamais sondées. [Format et mode d'emploi](docs/inventory.md).
 
 ## Architecture
 
@@ -79,6 +87,7 @@ La séparation entre les données, les services et l'interface permet de constru
 | [**Interface & design**](docs/interface.md) | Palette, maquettes, navigation et règles de l'interface. |
 | [**Architecture technique**](docs/architecture.md) | Flux, modèle de données, API et organisation du code. |
 | [**Roadmap**](docs/roadmap.md) | Phases de développement, tâches et validations. |
+| [**Inventaire manuel**](docs/inventory.md) | Import CSV et séparation des données. |
 | [**Sécurité**](docs/securite.md) | Autorisations, confidentialité et limites. |
 
 ## Roadmap
@@ -90,10 +99,11 @@ La séparation entre les données, les services et l'interface permet de constru
 - [x] Historique et événements simulés côté interface
 - [x] Persistance et historique côté serveur
 - [x] Centre d’alertes locales et règles personnalisables
-- [ ] Étude d'une collecte locale autorisée, optionnelle
+- [x] Import CSV manuel, validation, dédoublonnage et stockage séparé
+- [ ] Étude éventuelle d'une collecte locale autorisée
 - [ ] Tests, documentation de lancement et démo portfolio
 
-**Prochaine étape :** préparer un import manuel d'inventaires explicitement autorisés et finaliser les scénarios portfolio. Aucune découverte de réseau n'est active.
+**Prochaine étape :** finaliser la présentation portfolio et, uniquement sur un laboratoire autorisé, étudier une collecte optionnelle. Aucune découverte de réseau n'est active.
 
 ## Lancer le prototype
 
@@ -129,7 +139,7 @@ Sur Windows, remplacer les deux dernières commandes par :
 .venv\Scripts\python.exe -m app
 ```
 
-Ouvrir http://127.0.0.1:8000. La documentation interactive de l'API est disponible à http://127.0.0.1:8000/docs. Le serveur écoute uniquement sur l'interface de boucle locale. Le fichier SQLite est créé dans `backend/data/`, ignoré par Git. Il ne contient que les données de démonstration.
+Ouvrir http://127.0.0.1:8000. La documentation interactive de l'API est disponible à http://127.0.0.1:8000/docs. Le serveur écoute uniquement sur l'interface de boucle locale. Le fichier SQLite est créé dans `backend/data/`, ignoré par Git. Il contient les données de démo et, si l'utilisateur l'a explicitement importé, l'inventaire manuel séparé. Ne jamais le partager ni le pousser sur GitHub.
 
 ### Vérifier
 
@@ -140,7 +150,7 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-Pour le backend, installer `backend/requirements-dev.txt` dans l'environnement virtuel puis exécuter `python -m pytest` depuis `backend/`. Le parcours intégré `npm run test:api-browser` vérifie également la persistance SQLite après redémarrage du serveur (nécessite l'environnement Python et Chromium Playwright). Les tests de logique, les deux compilations, les tests API et les parcours navigateur ordinateur/mobile ont été vérifiés. Les captures correspondent au prototype exécuté avec des données synthétiques. [Voir la capture mobile](assets/mobile-demo.webp).
+Pour le backend, installer `backend/requirements-dev.txt` dans l'environnement virtuel puis exécuter `python -m pytest` depuis `backend/`. Le parcours intégré `npm run test:api-browser` vérifie également la persistance SQLite après redémarrage du serveur (nécessite l'environnement Python et Chromium Playwright). Les 8 tests de logique JavaScript/TypeScript, 9 tests API, les deux compilations et les parcours navigateur ordinateur/mobile ont été vérifiés. Les captures correspondent au prototype exécuté avec des données synthétiques. [Voir la capture mobile](assets/mobile-demo.webp).
 
 ## Sécurité et utilisation responsable
 

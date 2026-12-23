@@ -68,3 +68,23 @@ def test_alert_database_migrates_existing_demo(tmp_path):
 def test_offline_rule_respects_disable(tmp_path):
     c=client(tmp_path/'a.sqlite3');c.post('/api/demo/advance');s=c.post('/api/demo/advance').json();assert s['alerts'][0]['kind']=='offline'
     c.post('/api/demo/reset');c.post('/api/demo/advance');c.patch('/api/alerts/rules/offline',json={'enabled':False});assert not c.post('/api/demo/advance').json()['alerts']
+
+def test_manual_inventory_is_authorized_validated_separate_and_persistent(tmp_path):
+    p=tmp_path/'demo.sqlite3';c=client(p);record={'name':'Example router','category':'Infrastructure','address':'192.0.2.1','notes':'Fixture only'}
+    assert c.post('/api/inventory/import',json={'authorized':False,'records':[record]}).status_code==422
+    assert c.post('/api/inventory/import',json={'authorized':True,'records':[{**record,'address':'8.8.8.8'}]}).status_code==422
+    assert c.post('/api/inventory/import',json={'authorized':True,'records':[record,record]}).status_code==422
+    result=c.post('/api/inventory/import',json={'authorized':True,'records':[record]}).json();assert result['added']==1
+    saved=result['records'];assert saved[0]['key']=='ip:192.0.2.1'
+    assert c.post('/api/inventory/import',json={'authorized':True,'records':[{**record,'notes':'Do not overwrite'}]}).json()['skipped']==1
+    assert c.get('/api/summary').json()['total']==12 and c.get('/api/alerts').json()==[]
+    c.post('/api/demo/reset');assert client(p).get('/api/inventory').json()==saved
+    assert c.post('/api/inventory/clear',json={'confirm':False}).status_code==422
+    assert c.post('/api/inventory/remove',json={'key':saved[0]['key']}).json()==[]
+    assert c.get('/api/summary').json()['total']==12
+
+def test_inventory_normalizes_ipv6_and_clears_only_with_consent(tmp_path):
+    c=client(tmp_path/'demo.sqlite3');record={'name':'Example','address':'2001:0db8:0:0::1'}
+    s=c.post('/api/inventory/import',json={'authorized':True,'records':[record]}).json();assert s['records'][0]['address']=='2001:db8::1'
+    assert c.post('/api/inventory/clear',json={'confirm':True}).json()==[]
+    assert c.get('/api/summary').json()['total']==12

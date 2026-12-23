@@ -25,6 +25,10 @@ Le MVP n'implémente aucune découverte réseau réelle. Les alertes de latence 
 | Secret dans le dépôt | Fichiers locaux ignorés, contrôle avant chaque publication. |
 | Interface/API exposée par erreur | Lancement local par défaut; documenter les implications avant toute exposition distante. |
 
+## Import manuel
+
+Les enregistrements importés sont isolés dans une table SQLite distincte ou dans une clé de stockage navigateur distincte. Leur état est toujours inconnu. La réinitialisation de la démo ne les efface pas. Une confirmation d'autorisation est requise avant l'import, et une confirmation explicite avant l'effacement global. Aucun enregistrement n'est envoyé sur le réseau ni à GitHub. Les adresses publiques et les URL sont refusées. Seuls les préfixes IPv4 privés/documentation et IPv6 locaux/documentation sont acceptés; voir [format CSV](inventory.md).
+
 ## Avant publication
 
 Conserver le dépôt privé pendant la conception. Vérifier les fichiers, captures, historiques, éventuels secrets et données personnelles. Le propriétaire décide explicitement du passage en public.

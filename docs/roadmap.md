@@ -35,10 +35,10 @@ Les étapes ne sont pas liées à une date fixe. Chaque phase doit être validé
 
 ## Phase 3 — Import de données locales
 
-- [ ] Concevoir un import manuel de données d'inventaire autorisées
-- [ ] Valider les fichiers et minimiser les champs conservés
-- [ ] Séparer les données réelles de la démo
-- [ ] Documenter les droits d'accès, l'effacement et les limites
+- [x] Concevoir et implémenter un import manuel de données d'inventaire autorisées
+- [x] Valider les fichiers et minimiser les champs conservés
+- [x] Séparer les données réelles de la démo
+- [x] Documenter les droits d'accès, l'effacement et les limites
 - [ ] Étudier une collecte optionnelle uniquement sur un laboratoire privé explicitement autorisé
 
 **Terminé quand :** aucune collecte n'est déclenchée par défaut, et une erreur est visible sans faux diagnostic.
@@ -55,4 +55,4 @@ Les étapes ne sont pas liées à une date fixe. Chaque phase doit être validé
 
 ## Première session de développement
 
-Le prototype comprend douze appareils fictifs et une simulation déterministe. L'API locale et SQLite sont également implémentées et testées. Les alertes locales et leurs réglages sont implémentés. La prochaine session peut préparer un import manuel de données explicitement autorisées.
+Le prototype comprend douze appareils fictifs et une simulation déterministe. L'API locale et SQLite sont également implémentées et testées. Les alertes et l'import manuel sont implémentés. Les tests de parcours vérifient que l'inventaire reste séparé et persistant; la collecte réelle demeure hors du MVP.

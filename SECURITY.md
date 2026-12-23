@@ -13,7 +13,7 @@ Network Sentinel is currently a private, pre-release portfolio project. The late
 
 Use Network Sentinel only with synthetic data or on networks and environments you have explicit authorization to monitor. The current demo does not perform network discovery. The optional FastAPI server binds to loopback by default.
 
-Do not collect credentials, intercept traffic, upload personal network inventories, or use this application on public or third-party networks without consent.
+Manually imported inventory is stored locally, separately from demo data. Do not collect credentials, intercept traffic, upload personal network inventories, or use this application on public or third-party networks without consent.
 
 ## Reporting a vulnerability
 

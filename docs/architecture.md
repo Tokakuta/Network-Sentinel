@@ -23,6 +23,7 @@ Le mode démonstration est indépendant de la future collecte. Les services mét
 | Settings | mode, theme, demo_seed |
 | AlertRule | kind, enabled, threshold_ms |
 | Alert | id, kind, device_id, observed_at, value_ms, acknowledged |
+| ManualInventory | key, name, category, address, notes (table distincte, aucune liaison à la démo) |
 
 États : `online`, `offline`, `unknown`. La dernière observation est calculée ou mise à jour lors de chaque observation valide. Horodatages stockés en UTC et convertis par l'interface.
 
@@ -46,6 +47,10 @@ Les noms, adresses et identifiants de démo doivent être entièrement synthéti
 | GET /api/alerts/rules | Règles actuelles |
 | PATCH /api/alerts/rules/{kind} | Modifier activation et seuil |
 | POST /api/alerts/{id}/acknowledge | Acquitter une alerte |
+| GET /api/inventory | Inventaire manuel |
+| POST /api/inventory/import | Ajouter les enregistrements autorisés après validation |
+| POST /api/inventory/remove | Retirer un enregistrement |
+| POST /api/inventory/clear | Effacement confirmé de l'inventaire manuel |
 
 ## Organisation future du code
 

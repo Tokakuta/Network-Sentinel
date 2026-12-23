@@ -31,11 +31,12 @@ Network Sentinel est un projet de développement full-stack et de cybersécurit�
 | Module | Description |
 | :--- | :--- |
 | **Dashboard** | Vue d'ensemble, courbe lissée, alertes non acquittées, dernière activité et simulation en direct. |
-| **Inventaire** | Liste des dispositifs de démo, recherche, filtres et import manuel séparé. |
+| **Inventaire** | Liste des dispositifs de démo, latence simulée, recherche, tri, filtres et import manuel séparé. |
 | **Fiches appareils** | Métadonnées, dernière observation, notes et historique. |
 | **Activité** | Chronologie des changements d'état. |
 | **Alertes locales** | Centre d’alertes, règles activables, seuil de latence ajustable et acquittement. |
 | **Mode démo** | Jeu de données fictives, indépendant du réseau réel. |
+| **Exports** | CSV des dispositifs visibles et rapport JSON de la démo, sans notes ni inventaire importé. |
 
 ## Simulation interactive
 
@@ -56,6 +57,10 @@ Les scénarios sont fictifs : panne, rétablissement, dépassement du seuil de l
 </div>
 
 Import CSV avec prévisualisation, validation, dédoublonnage et confirmation d'autorisation. Les données importées restent locales et isolées de la démo : elles sont toujours marquées comme inconnues, jamais sondées. [Format et mode d'emploi](docs/inventory.md).
+
+## Rapports et données
+
+Dans **Devices**, le tableau affiche la latence simulée et permet de trier par nom, statut ou latence décroissante. **Export visible CSV** télécharge uniquement les résultats filtrés. Dans **Settings**, **Download JSON report** exporte une synthèse structurée de la simulation (appareils, disponibilité, événements, règles et alertes). Les notes libres et l'inventaire importé sont exclus des exports. Les fichiers sont générés localement, sans transfert externe.
 
 ## Architecture
 
@@ -104,6 +109,7 @@ La séparation entre les données, les services et l'interface permet de constru
 - [x] Persistance et historique côté serveur
 - [x] Centre d’alertes locales et règles personnalisables
 - [x] Import CSV manuel, validation, dédoublonnage et stockage séparé
+- [x] Tri des appareils, latence visible, exports CSV et JSON
 - [ ] Étude éventuelle d'une collecte locale autorisée
 - [ ] Tests, documentation de lancement et démo portfolio
 
@@ -154,7 +160,7 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-Pour le backend, installer `backend/requirements-dev.txt` dans l'environnement virtuel puis exécuter `python -m pytest` depuis `backend/`. Le parcours intégré `npm run test:api-browser` vérifie également la persistance SQLite après redémarrage du serveur (nécessite l'environnement Python et Chromium Playwright). Les 9 tests de logique JavaScript/TypeScript, 10 tests API, les deux compilations et les parcours navigateur ordinateur/mobile ont été vérifiés. Les captures correspondent au prototype exécuté avec des données synthétiques. [Voir la capture mobile](assets/mobile-demo.webp).
+Pour le backend, installer `backend/requirements-dev.txt` dans l'environnement virtuel puis exécuter `python -m pytest` depuis `backend/`. Le parcours intégré `npm run test:api-browser` vérifie également la persistance SQLite après redémarrage du serveur (nécessite l'environnement Python et Chromium Playwright). Les 12 tests de logique JavaScript/TypeScript, 10 tests API, les deux compilations et les parcours navigateur ordinateur/mobile ont été vérifiés. Les captures correspondent au prototype exécuté avec des données synthétiques. [Voir la capture mobile](assets/mobile-demo.webp).
 
 ## Sécurité et utilisation responsable
 

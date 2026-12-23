@@ -47,11 +47,13 @@ Les étapes ne sont pas liées à une date fixe. Chaque phase doit être validé
 
 ## Phase 4 — Qualité et portfolio
 
-- [ ] Tests unitaires et d'intégration
+- [x] Nouvelle identité visuelle vectorielle et favicon
+- [x] Exports de démonstration CSV et JSON, tri et latence visible
+- [x] Tests unitaires et d'intégration
 - [ ] Vérifier le lancement à partir d'un clone propre
-- [ ] Ajouter captures d'écran prises avec données fictives
-- [ ] Documenter l'installation et les choix techniques
-- [ ] Ajouter CI, licence et instructions de contribution si pertinents
+- [x] Ajouter captures d'écran prises avec données fictives
+- [x] Documenter l'installation et les choix techniques
+- [x] Ajouter CI, licence et politique de sécurité
 - [ ] Vérifier absence de secrets et de données privées avant toute publication
 - [ ] Décider avec le propriétaire du passage éventuel en public
 

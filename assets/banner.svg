@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" role="img" aria-label="Network Sentinel — Local network monitoring"><rect x="1" y="1" width="1198" height="258" rx="14" fill="#11151b" stroke="#303844" stroke-width="2"/><g transform="translate(66 78) scale(1.63)"><rect width="64" height="64" rx="12" fill="#222c3a"/><path d="M13 48V16h9l15 18-6 7-9-11v18Z" fill="#e9edf3"/><path d="M51 16v32h-9L27 30l6-7 9 11V16Z" fill="#93b9ff"/><path d="M13 12h9v2h-9zm29 38h9v2h-9z" fill="#93b9ff"/></g><g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif"><text x="202" y="122" font-size="52" font-weight="650" fill="#e9edf3" letter-spacing="-2">Network Sentinel</text><text x="205" y="162" font-size="22" fill="#9ba6b7">Local network monitoring</text><path d="M961 76v108" stroke="#303844"/><text x="1001" y="111" font-size="13" fill="#9ba6b7">PROJECT STATUS</text><circle cx="1007" cy="138" r="5" fill="#93b9ff"/><text x="1021" y="144" font-size="16" fill="#e9edf3">In design</text><text x="1001" y="169" font-size="12" fill="#9ba6b7">DEMO FIRST</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" role="img" aria-label="Network Sentinel — Local network observability">
+  <rect x="1" y="1" width="1198" height="258" rx="12" fill="#121316" stroke="#292D36" stroke-width="2"/>
+  <g transform="translate(71 77) scale(1.65)">
+    <path fill="#AABEFF" d="M8 24 24 8H56L46 18H28L20 26H37L27 36H8Z"/>
+    <path fill="#708CE5" d="M56 40 40 56H8L18 46H36L44 38H27L37 28H56Z"/>
+  </g>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <text x="211" y="120" fill="#F2F4F8" font-size="52" font-weight="650" letter-spacing="-2.2">Network Sentinel</text>
+    <text x="214" y="161" fill="#A4A9B5" font-size="22" font-weight="400">Local network observability</text>
+    <path d="M940 83V177" stroke="#30343D"/>
+    <text x="974" y="117" fill="#B2B7C2" font-size="13" font-weight="600" letter-spacing="1.5">PORTFOLIO PROJECT</text>
+    <text x="974" y="145" fill="#AABEFF" font-size="18" font-weight="550">Tokakuta</text>
+  </g>
+</svg>

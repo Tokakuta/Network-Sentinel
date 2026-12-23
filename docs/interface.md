@@ -18,6 +18,8 @@ Interface sombre et sobre de supervision : fond presque noir, surfaces légèrem
 
 Contraste à vérifier au prototype. Les statuts associent une couleur, un pictogramme et un libellé.
 
+L’identité repose sur un monogramme S à deux segments angulaires, qui évoquent des flux de données opposés. Le logo en SVG est utilisé dans l’application, la bannière, et une version adaptée sert de favicon.
+
 ## 1. Dashboard
 
 ![Concept du dashboard](../assets/dashboard-concept.svg)
@@ -33,8 +35,9 @@ Données volontairement fictives. Les compteurs ne distinguent pas « inconnu »
 ## 2. Page Appareils
 
 - Barre de recherche : nom, catégorie, libellé d'adresse fictive.
-- Filtres : statut, groupe, dernière observation.
-- Tableau : nom, catégorie, adresse (si autorisée), statut, dernière observation, action « Détails ».
+- Filtres : texte et statut. Tri : nom, latence décroissante ou statut.
+- Tableau : nom, catégorie, adresse (si autorisée), statut, latence simulée, dernière observation. Le nom ouvre la fiche.
+- Export CSV des résultats visibles, sans notes ni inventaire manuel.
 - Vue mobile : cartes empilées, filtres dans un panneau.
 
 ### Inventaire importé
@@ -63,7 +66,7 @@ Quatre scénarios ciblés permettent de tester l'inventaire sans accéder à un 
 
 ## 6. Paramètres
 
-Affichage du mode, paramètres de la démo, thème et réinitialisation. Une future collecte réelle nécessitera un consentement explicite, une portée autorisée et un mécanisme d'arrêt.
+Affichage du mode, réinitialisation et téléchargement d'un rapport JSON de démonstration (sans notes ni inventaire importé). Une future collecte réelle nécessitera un consentement explicite, une portée autorisée et un mécanisme d'arrêt.
 
 ## Comportements à prévoir
 

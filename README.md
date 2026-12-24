@@ -32,25 +32,25 @@ Network Sentinel est un projet de développement full-stack et de cybersécurit�
 | :--- | :--- |
 | **Dashboard** | Vue d'ensemble, courbe lissée, alertes non acquittées, dernière activité et simulation en direct. |
 | **Inventaire** | Liste des dispositifs de démo, latence simulée, recherche, tri, filtres et import manuel séparé. |
-| **Carte interactive** | Vue logique par catégories, filtres d’état, latence simulée et accès aux fiches. |
+| **Carte interactive** | Topologie fictive par liens de dépendance, cause racine et appareils injoignables, filtres et fiches. |
 | **Fiches appareils** | Métadonnées, dernière observation, notes et historique récent des changements d’état, disponibilité et latence sur 24 h ou 7 jours. |
 | **Activité** | Chronologie des changements d'état. |
 | **Alertes locales** | Centre d’alertes, règles activables, seuil de latence ajustable et acquittement. |
-| **Laboratoire** | Trois exercices guidés : panne et rétablissement, latence élevée, nouvel appareil ; observations et résultats comparés aux attentes. |
+| **Laboratoire** | Quatre exercices guidés : panne de switch, panne de passerelle, latence élevée et nouvel appareil ; référence initiale, diagnostic et vérification. |
 | **Mode démo** | Jeu de données fictives, indépendant du réseau réel. |
 | **Exports** | CSV des dispositifs visibles, rapports PDF (24 h / 7 j) et JSON, sans notes ni inventaire importé. |
 
 ## Simulation interactive
 
-Sur l'accueil, **Start live demo** lance une évolution automatique et **Pause simulation** l'arrête. Choisir un intervalle de 2, 5 ou 10 secondes; les heures affichées sont fictives. On peut toujours avancer manuellement, et la simulation s'arrête si l'on quitte l'accueil ou que l'onglet n'est plus visible. Les compteurs d'alertes et la dernière activité mènent directement aux écrans de détails.
+Sur l'accueil, **Start live demo** lance des observations horaires fictives et **Pause simulation** l'arrête. Choisir un intervalle de 2, 5 ou 10 secondes; les heures affichées sont fictives. Une observation ordinaire fait varier légèrement la latence sans provoquer de panne arbitraire. On peut avancer manuellement, et la simulation s'arrête si l'on quitte l'accueil ou que l'onglet n'est plus visible. Les compteurs d'alertes et la dernière activité mènent directement aux écrans de détails.
 
 ## Carte interactive
 
 <div align="center">
-  <img src="assets/map-demo.webp" alt="Carte de l'inventaire synthétique par catégories" width="100%"/>
+  <img src="assets/map-demo.webp" alt="Carte des dépendances du réseau fictif" width="100%"/>
 </div>
 
-L’onglet **Map** regroupe les équipements par catégorie. Les statuts sont identifiables par couleur et libellé, et les appareils sont recherchables. Un clic ouvre la fiche et les huit derniers changements d’état disponibles. Les liens ne représentent que l’appartenance à des groupes, pas une topologie physique mesurée. [Voir la carte sur mobile](assets/map-mobile-demo.webp).
+L’onglet **Map** regroupe les équipements par dépendance simulée : sonde en amont du routeur, switch, puis point d’accès et clients. Les appareils sont recherchables ; leurs fiches distinguent panne locale et indisponibilité en amont. Une panne du switch laisse le routeur joignable, mais coupe le chemin des clients derrière le switch. La réparation du switch rétablit les clients sans panne indépendante. Il s’agit d’une topologie fictive, pas d’une découverte réelle. [Exemple d'une panne du switch](assets/topology-outage-demo.webp). [Voir la carte sur mobile](assets/map-mobile-demo.webp).
 
 ## Historique par appareil
 
@@ -64,13 +64,13 @@ Depuis **Map** ou **Devices**, ouvrir un appareil, puis sélectionner **24h** ou
   <img src="assets/alerts-demo.webp" alt="Capture réelle du centre d’alertes et des règles" width="100%"/>
 </div>
 
-Les scénarios sont fictifs : panne, rétablissement, dépassement du seuil de latence (10 à 1 000 ms) et nouvel appareil simulé. Le dashboard propose aussi une simulation manuelle et un mode automatique (une observation simulée toutes les 2, 5 ou 10 secondes), avec arrêt visible. Chaque règle peut être désactivée. Les alertes peuvent être acquittées individuellement ou en bloc et filtrées par type/statut; les paramètres persistent dans les deux modes. Aucun ping ni scan n'est exécuté.
+Les scénarios sont fictifs : pannes/rétablissements ciblés du routeur, switch ou point d’accès, panne d’un terminal, dépassement du seuil de latence (10 à 1 000 ms), et nouvel appareil simulé. Une même panne d’infrastructure crée une alerte de cause racine et des événements corrélés pour les appareils en aval. Le dashboard propose aussi une simulation manuelle et un mode automatique (une observation simulée toutes les 2, 5 ou 10 secondes), avec arrêt visible. Chaque règle peut être désactivée. Les alertes peuvent être acquittées individuellement ou en bloc et filtrées par type/statut; les paramètres persistent dans les deux modes. Aucun ping ni scan n'est exécuté.
 
 ## Laboratoire de simulation
 
 <div align="center"><img src="assets/lab-start-demo.webp" alt="Laboratoire guidé sur données simulées" width="100%"/></div>
 
-L’onglet **Lab** propose trois exercices guidés : incident de disponibilité, latence élevée et apparition d’un équipement fictif. Chaque étape compare le résultat attendu à l'état effectivement obtenu (appareil, compteurs, événement et alerte selon les règles actuelles). Le redémarrage d'un exercice réinitialise uniquement son journal, pas l'inventaire ni la simulation. Les exercices sont fictifs et aucun trafic réseau n’est généré.
+L’onglet **Lab** propose quatre exercices guidés : panne du switch, panne de passerelle, latence élevée et apparition d’un équipement fictif. Chaque exercice commence par une préparation explicite de la topologie sans effacer les données. Le TP de disponibilité reproduit une panne, rétablit exactement le même switch puis collecte un relevé de stabilité. Chaque étape compare les appareils, compteurs, transitions et alertes à l'état effectivement obtenu. Le redémarrage d'un exercice réinitialise uniquement son journal, pas l'inventaire ni la simulation. Les exercices sont fictifs et aucun trafic réseau n’est généré.
 
 ## Inventaire manuel
 
@@ -139,6 +139,7 @@ La séparation entre les données, les services et l'interface permet de constru
 - [x] Historique de disponibilité et de latence sur 24 h / 7 j
 - [x] Rapports PDF et JSON sur données fictives
 - [x] Laboratoire d'incidents guidés
+- [x] Topologie de dépendances, pannes corrélées et rétablissement ciblé
 - [ ] Étude éventuelle d'une collecte locale autorisée
 - [ ] Tests, documentation de lancement et démo portfolio
 
@@ -189,7 +190,7 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-Pour le backend, installer `backend/requirements-dev.txt` dans l'environnement virtuel puis exécuter `python -m pytest` depuis `backend/`. Le parcours intégré `npm run test:api-browser` vérifie également la persistance SQLite après redémarrage du serveur (nécessite l'environnement Python et Chromium Playwright). Les 25 tests de logique JavaScript/TypeScript, 12 tests API, les deux compilations et les parcours navigateur ordinateur/mobile ont été vérifiés. Ils vérifient notamment la persistance, la durée de conservation des observations, les rapports et les scénarios du laboratoire. Les captures correspondent au prototype exécuté avec des données synthétiques. [Voir la capture mobile](assets/mobile-demo.webp).
+Pour le backend, installer `backend/requirements-dev.txt` dans l'environnement virtuel puis exécuter `python -m pytest` depuis `backend/`. Le parcours intégré `npm run test:api-browser` vérifie également la persistance SQLite après redémarrage du serveur (nécessite l'environnement Python et Chromium Playwright). Les 27 tests de logique JavaScript/TypeScript, 14 tests API, les deux compilations et les parcours navigateur ordinateur/mobile ont été vérifiés. Ils vérifient notamment la persistance, la durée de conservation des observations, les rapports et les scénarios du laboratoire. Les captures correspondent au prototype exécuté avec des données synthétiques. [Voir la capture mobile](assets/mobile-demo.webp).
 
 ## Sécurité et utilisation responsable
 

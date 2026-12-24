@@ -13,7 +13,7 @@ from .inventory import InventoryImport,InventoryRemove,InventoryClear
 
 Status=Literal['online','offline','unknown']
 RuleKind=Literal['offline','latency','discovery']
-Scenario=Literal['status','offline','recover','latency','discovery']
+Scenario=Literal['status','offline','recover','latency','discovery','baseline','router-outage','router-recovery','switch-outage','switch-recovery','ap-outage','ap-recovery']
 class RulePatch(BaseModel):
     model_config=ConfigDict(extra='forbid')
     enabled: bool|None=None

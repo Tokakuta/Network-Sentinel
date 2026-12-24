@@ -8,7 +8,7 @@ test('map groups every device exactly once, in stable category order',()=>{
  assert.equal(groupDevices([]).length,0);
 });
 test('status changes are linked by stable ID across rename and duplicate names',()=>{
- const state=advanceDemo(createDemo());const device=state.devices[2];device.name='Renamed';state.devices[0].name='Renamed';
+ const state=advanceDemo(createDemo(),'recover');const device=state.devices[2];device.name='Renamed';state.devices[0].name='Renamed';
  const history=deviceEvents(state.events,device,state.devices);assert.equal(history.length,2);assert.ok(history.every(e=>e.deviceId===device.id));
  const legacy={...history[0],deviceId:undefined,device:'Renamed'};assert.equal(deviceEvents([legacy],device,state.devices).length,0);
 });

@@ -44,7 +44,6 @@ export default function Lab({demo,pending,onStep}:Props){
     else{setAttempt(null);lock.current=false;setFailure('The action did not report success. Check the demo state and connection before retrying. No step has been marked complete.');}
   };
   const restart=()=>{if(busy)return;setRecords(r=>({...r,[selected]:[]}));setFailure('');};
-  const recovery=results.find(r=>r.scenario==='recover');const outage=results.find(r=>r.scenario==='offline');
   return <section className="lab" aria-label="Guided simulation lab">
     <div className="lab-notice"><div><h2>Training workspace</h2><p>All devices, incidents, times and readings are fictional. Steps only change the existing synthetic demo; no real discovery, probes or external network traffic.</p></div><span className="lab-mode">Manual steps only</span></div>
     <div className="lab-layout">
@@ -76,7 +75,6 @@ export default function Lab({demo,pending,onStep}:Props){
           <div className="lab-header"><div><p className="lab-eyebrow">Step {i+1} / Fictional time {r.time}</p><h3>{exercise.steps[i].title}</h3></div><span className={r.matched?'lab-result matched':'lab-result review'}>{r.matched?'Matched':'Review'}</span></div>
           <dl className="lab-detail"><dt>Expected</dt><dd>{r.expected}<br/><span className="subtle">{r.expectedCounts}</span></dd><dt>Observed</dt><dd>{r.actual}<br/><span className="subtle">{r.actualCounts}</span></dd><dt>Activity</dt><dd>{r.activity}</dd><dt>Alert</dt><dd>{r.alert}<br/><span className="subtle">{r.rule}</span></dd></dl>
           <p>{r.review}</p>
-          {r.scenario==='recover'&&recovery?.actualDeviceId&&outage?.actualDeviceId&&<p className="lab-predict">{recovery.actualDeviceId===outage.actualDeviceId?'The recovered device is the same device observed going offline in this exercise.':'The recovered device differs from the outage device. This step does not demonstrate recovery of the original incident.'}</p>}
           <div className="lab-takeaway"><h3>What to learn</h3><p>{exercise.steps[i].takeaway}</p></div>
         </article>)}</section>}
       </div>

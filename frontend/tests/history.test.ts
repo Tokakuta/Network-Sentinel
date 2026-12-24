@@ -18,8 +18,8 @@ test('samples for new devices only start upon discovery; legacy migration never 
  assert.equal(restored.samples!.length,13);assert.equal(restored.samples![0].tick,state.tick);
 });
 test('availability excludes unknown; latency excludes offline and unknown',()=>{
- const state=advanceDemo(advanceDemo(createDemo(),'offline'),'recover');
+ const state=advanceDemo(advanceDemo(createDemo(),'router-outage'),'router-recovery');
  const m=sampleMetrics(deviceSamples(state,'demo-1',24));
- assert.equal(m.online,2);assert.equal(m.offline,1);assert.equal(m.availability,2/3*100);assert.equal(m.average,12);
+ assert.equal(m.online,2);assert.equal(m.offline,1);assert.equal(m.availability,2/3*100);assert.equal(m.average,8.5);
  const unknown=sampleMetrics(deviceSamples(createDemo(),'demo-4',24));assert.equal(unknown.availability,null);assert.equal(unknown.average,null);
 });

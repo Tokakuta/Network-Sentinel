@@ -33,11 +33,12 @@ Network Sentinel est un projet de développement full-stack et de cybersécurit�
 | **Dashboard** | Vue d'ensemble, courbe lissée, alertes non acquittées, dernière activité et simulation en direct. |
 | **Inventaire** | Liste des dispositifs de démo, latence simulée, recherche, tri, filtres et import manuel séparé. |
 | **Carte interactive** | Vue logique par catégories, filtres d’état, latence simulée et accès aux fiches. |
-| **Fiches appareils** | Métadonnées, dernière observation, notes et historique récent des changements d’état. |
+| **Fiches appareils** | Métadonnées, dernière observation, notes et historique récent des changements d’état, disponibilité et latence sur 24 h ou 7 jours. |
 | **Activité** | Chronologie des changements d'état. |
 | **Alertes locales** | Centre d’alertes, règles activables, seuil de latence ajustable et acquittement. |
+| **Laboratoire** | Trois exercices guidés : panne et rétablissement, latence élevée, nouvel appareil ; observations et résultats comparés aux attentes. |
 | **Mode démo** | Jeu de données fictives, indépendant du réseau réel. |
-| **Exports** | CSV des dispositifs visibles et rapport JSON de la démo, sans notes ni inventaire importé. |
+| **Exports** | CSV des dispositifs visibles, rapports PDF (24 h / 7 j) et JSON, sans notes ni inventaire importé. |
 
 ## Simulation interactive
 
@@ -51,6 +52,12 @@ Sur l'accueil, **Start live demo** lance une évolution automatique et **Pause s
 
 L’onglet **Map** regroupe les équipements par catégorie. Les statuts sont identifiables par couleur et libellé, et les appareils sont recherchables. Un clic ouvre la fiche et les huit derniers changements d’état disponibles. Les liens ne représentent que l’appartenance à des groupes, pas une topologie physique mesurée. [Voir la carte sur mobile](assets/map-mobile-demo.webp).
 
+## Historique par appareil
+
+<div align="center"><img src="assets/history-demo.webp" alt="Fiche appareil et historique de métriques sur 24 heures simulées" width="350"/></div>
+
+Depuis **Map** ou **Devices**, ouvrir un appareil, puis sélectionner **24h** ou **7d**. Chaque avance de la simulation ajoute une observation par appareil (statut et latence simulée). Les graphiques distinguent hors ligne, inconnu et absence de données. Le taux de disponibilité est calculé sur les observations connues ; la moyenne et le pic de latence ne concernent que les observations en ligne. L'historique est limité à 168 observations horaires par appareil. Les anciennes installations démarrent un historique à leur état courant, sans inventer des mesures passées.
+
 ## Centre d'alertes
 
 <div align="center">
@@ -58,6 +65,12 @@ L’onglet **Map** regroupe les équipements par catégorie. Les statuts sont id
 </div>
 
 Les scénarios sont fictifs : panne, rétablissement, dépassement du seuil de latence (10 à 1 000 ms) et nouvel appareil simulé. Le dashboard propose aussi une simulation manuelle et un mode automatique (une observation simulée toutes les 2, 5 ou 10 secondes), avec arrêt visible. Chaque règle peut être désactivée. Les alertes peuvent être acquittées individuellement ou en bloc et filtrées par type/statut; les paramètres persistent dans les deux modes. Aucun ping ni scan n'est exécuté.
+
+## Laboratoire de simulation
+
+<div align="center"><img src="assets/lab-start-demo.webp" alt="Laboratoire guidé sur données simulées" width="100%"/></div>
+
+L’onglet **Lab** propose trois exercices guidés : incident de disponibilité, latence élevée et apparition d’un équipement fictif. Chaque étape compare le résultat attendu à l'état effectivement obtenu (appareil, compteurs, événement et alerte selon les règles actuelles). Le redémarrage d'un exercice réinitialise uniquement son journal, pas l'inventaire ni la simulation. Les exercices sont fictifs et aucun trafic réseau n’est généré.
 
 ## Inventaire manuel
 
@@ -69,7 +82,9 @@ Import CSV avec prévisualisation, validation, dédoublonnage et confirmation d'
 
 ## Rapports et données
 
-Dans **Devices**, le tableau affiche la latence simulée et permet de trier par nom, statut ou latence décroissante. **Export visible CSV** télécharge uniquement les résultats filtrés. Dans **Settings**, **Download JSON report** exporte une synthèse structurée de la simulation (appareils, disponibilité, événements, règles et alertes). Les notes libres et l'inventaire importé sont exclus des exports. Les fichiers sont générés localement, sans transfert externe.
+<div align="center"><img src="assets/reports-demo.webp" alt="Aperçu du module de rapports de surveillance" width="100%"/></div>
+
+Dans **Devices**, le tableau affiche la latence simulée et permet de trier par nom, statut ou latence décroissante. **Export visible CSV** télécharge uniquement les résultats filtrés. Dans **Reports**, sélectionner une durée de 24 heures ou 7 jours simulés puis **Download PDF report** : bilan des appareils, disponibilité, latence moyenne et alertes conservées. **Download JSON report** exporte également les observations détaillées, les appareils, les événements, les règles et les alertes. Les notes libres et l'inventaire importé sont exclus des exports. Les fichiers sont générés localement, sans transfert externe.
 
 ## Architecture
 
@@ -106,6 +121,7 @@ La séparation entre les données, les services et l'interface permet de constru
 | [**Architecture technique**](docs/architecture.md) | Flux, modèle de données, API et organisation du code. |
 | [**Roadmap**](docs/roadmap.md) | Phases de développement, tâches et validations. |
 | [**Inventaire manuel**](docs/inventory.md) | Import CSV et séparation des données. |
+| [**Historique, rapports et laboratoire**](docs/monitoring-lab.md) | Métriques, conservation, exports et exercices. |
 | [**Sécurité**](docs/securite.md) | Autorisations, confidentialité et limites. |
 
 ## Roadmap
@@ -120,6 +136,9 @@ La séparation entre les données, les services et l'interface permet de constru
 - [x] Import CSV manuel, validation, dédoublonnage et stockage séparé
 - [x] Tri des appareils, latence visible, exports CSV et JSON
 - [x] Carte logique interactive et historique récent par appareil
+- [x] Historique de disponibilité et de latence sur 24 h / 7 j
+- [x] Rapports PDF et JSON sur données fictives
+- [x] Laboratoire d'incidents guidés
 - [ ] Étude éventuelle d'une collecte locale autorisée
 - [ ] Tests, documentation de lancement et démo portfolio
 
@@ -170,7 +189,7 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-Pour le backend, installer `backend/requirements-dev.txt` dans l'environnement virtuel puis exécuter `python -m pytest` depuis `backend/`. Le parcours intégré `npm run test:api-browser` vérifie également la persistance SQLite après redémarrage du serveur (nécessite l'environnement Python et Chromium Playwright). Les 14 tests de logique JavaScript/TypeScript, 11 tests API, les deux compilations et les parcours navigateur ordinateur/mobile ont été vérifiés. Les captures correspondent au prototype exécuté avec des données synthétiques. [Voir la capture mobile](assets/mobile-demo.webp).
+Pour le backend, installer `backend/requirements-dev.txt` dans l'environnement virtuel puis exécuter `python -m pytest` depuis `backend/`. Le parcours intégré `npm run test:api-browser` vérifie également la persistance SQLite après redémarrage du serveur (nécessite l'environnement Python et Chromium Playwright). Les 25 tests de logique JavaScript/TypeScript, 12 tests API, les deux compilations et les parcours navigateur ordinateur/mobile ont été vérifiés. Ils vérifient notamment la persistance, la durée de conservation des observations, les rapports et les scénarios du laboratoire. Les captures correspondent au prototype exécuté avec des données synthétiques. [Voir la capture mobile](assets/mobile-demo.webp).
 
 ## Sécurité et utilisation responsable
 

@@ -30,6 +30,7 @@ class Database:
             for stmt in (
                 'CREATE TABLE IF NOT EXISTS devices (id TEXT PRIMARY KEY, position INTEGER NOT NULL UNIQUE, name TEXT NOT NULL, category TEXT NOT NULL, address TEXT, status TEXT NOT NULL CHECK(status IN (\'online\',\'offline\',\'unknown\')), seen_at TEXT, notes TEXT NOT NULL DEFAULT \'\')',
                 'CREATE TABLE IF NOT EXISTS observations (id INTEGER PRIMARY KEY, device_id TEXT NOT NULL REFERENCES devices(id), observed_at TEXT NOT NULL, state TEXT NOT NULL CHECK(state IN (\'online\',\'offline\',\'unknown\')))',
+                'CREATE TABLE IF NOT EXISTS device_samples (tick INTEGER NOT NULL, device_id TEXT NOT NULL REFERENCES devices(id), status TEXT NOT NULL, latency_ms INTEGER, PRIMARY KEY(tick,device_id))',
                 'CREATE TABLE IF NOT EXISTS history (tick INTEGER PRIMARY KEY, observed_at TEXT NOT NULL, online INTEGER NOT NULL)',
                 'CREATE TABLE IF NOT EXISTS events (id INTEGER PRIMARY KEY, occurred_at TEXT NOT NULL, device_id TEXT NOT NULL REFERENCES devices(id), device_name TEXT NOT NULL, previous_state TEXT NOT NULL, new_state TEXT NOT NULL)',
                 'CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY,value TEXT NOT NULL)',
@@ -42,7 +43,10 @@ class Database:
                 db.execute('ALTER TABLE devices ADD COLUMN latency_ms INTEGER')
                 db.execute("UPDATE devices SET latency_ms=12+(position-1)*2 WHERE status='online'")
             if db.execute("SELECT 1 FROM settings WHERE key='tick'").fetchone() is None: self._seed(db)
-            else: db.executemany('INSERT OR IGNORE INTO alert_rules VALUES(?,?,?)',RULES)
+            else:
+                db.executemany('INSERT OR IGNORE INTO alert_rules VALUES(?,?,?)',RULES)
+                if db.execute('SELECT 1 FROM device_samples LIMIT 1').fetchone() is None:
+                    self._snapshot(db,int(db.execute("SELECT value FROM settings WHERE key='tick'").fetchone()[0]))
 
     @contextmanager
     def connect(self, write: bool=False):
@@ -60,7 +64,7 @@ class Database:
             db.close()
 
     def _seed(self, db: sqlite3.Connection):
-        for table in ('alerts','alert_rules','observations','events','history','devices','settings'):
+        for table in ('alerts','alert_rules','observations','events','history','device_samples','devices','settings'):
             db.execute(f'DELETE FROM {table}')  # table names are fixed constants
         for i,(name,category,address,status) in enumerate(DEVICES,1):
             seen = None if status=='unknown' else (BASE-timedelta(minutes=18)).isoformat() if status=='offline' else instant(0)
@@ -72,6 +76,12 @@ class Database:
         db.execute('INSERT INTO events VALUES(?,?,?,?,?,?)',(0,(BASE-timedelta(minutes=18)).isoformat(),'demo-3','Media server','online','offline'))
         db.execute('INSERT INTO settings VALUES(?,?)',('tick','0'))
         db.executemany('INSERT INTO alert_rules VALUES(?,?,?)',RULES)
+        self._snapshot(db,0)
+
+    @staticmethod
+    def _snapshot(db,tick):
+        db.execute("INSERT INTO device_samples SELECT ?,id,status,CASE WHEN status='online' THEN latency_ms ELSE NULL END FROM devices",(tick,))
+        db.execute('DELETE FROM device_samples WHERE tick<=?',(tick-168,))
 
     @staticmethod
     def device(row):
@@ -84,7 +94,8 @@ class Database:
         tick=int(db.execute("SELECT value FROM settings WHERE key='tick'").fetchone()[0])
         rules=[{'kind':row['kind'],'enabled':bool(row['enabled']),'thresholdMs':row['threshold_ms']} for row in db.execute('SELECT * FROM alert_rules ORDER BY rowid')]
         alerts=[{'id':row['id'],'kind':row['kind'],'deviceId':row['device_id'],'device':row['device_name'],'time':label(row['occurred_at']),'valueMs':row['value_ms'],'acknowledged':bool(row['acknowledged'])} for row in db.execute('SELECT * FROM alerts ORDER BY id DESC')]
-        return {'devices':devices,'history':history,'events':events,'tick':tick,'rules':rules,'alerts':alerts}
+        samples=[{'tick':r['tick'],'deviceId':r['device_id'],'status':r['status'],'latencyMs':r['latency_ms']} for r in db.execute('SELECT * FROM device_samples ORDER BY tick, CAST(SUBSTR(device_id,6) AS INTEGER)')]
+        return {'devices':devices,'samples':samples,'history':history,'events':events,'tick':tick,'rules':rules,'alerts':alerts}
 
     def state(self):
         with self.connect() as db: return self._state(db)
@@ -160,6 +171,7 @@ class Database:
                 db.execute('INSERT INTO observations(device_id,observed_at,state) VALUES(?,?,?)',(ident,now,'online'))
                 db.execute('INSERT INTO events VALUES(?,?,?,?,?,?)',(tick,now,ident,name,'unknown','online'))
                 self._add_alert(db,tick,'discovery',ident,name,now)
+            self._snapshot(db,tick)
             count=db.execute("SELECT COUNT(*) FROM devices WHERE status='online'").fetchone()[0]
             db.execute('INSERT INTO history VALUES(?,?,?)',(tick,now,count))
             db.execute("UPDATE settings SET value=? WHERE key='tick'",(str(tick),))

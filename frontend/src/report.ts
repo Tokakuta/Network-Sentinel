@@ -15,7 +15,7 @@ export function deviceCsv(devices:Device[]):string{
  return '\uFEFF'+rows.map(row=>row.map(cell).join(',')).join('\r\n')+'\r\n';
 }
 export function demoReport(state:DemoState):string{
- return JSON.stringify({schemaVersion:1,source:'synthetic-demo',tick:state.tick,devices:state.devices.map(({notes,...device})=>device),history:state.history,activity:state.events,alerts:state.alerts,rules:state.rules},null,2)+'\n';
+ return JSON.stringify({schemaVersion:1,source:'synthetic-demo',tick:state.tick,devices:state.devices.map(({notes,...device})=>device),history:state.history,samples:state.samples??[],activity:state.events,alerts:state.alerts,rules:state.rules},null,2)+'\n';
 }
 export function downloadText(filename:string,content:string,type:string):void{
  const url=URL.createObjectURL(new Blob([content],{type:type+';charset=utf-8'}));

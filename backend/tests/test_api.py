@@ -102,3 +102,25 @@ def test_status_history_keeps_stable_device_identity(tmp_path):
     assert [e['deviceId'] for e in state['events']]==['demo-3','demo-3']
     assert [e['device'] for e in state['events']]==['Renamed server','Media server']
     assert client(p).get('/api/events').json()==state['events']
+
+
+def test_device_samples_bounded_migrated_persistent(tmp_path):
+    import sqlite3
+    p=tmp_path/'samples.sqlite3'; c=client(p)
+    assert len(c.get('/api/demo/state').json()['samples'])==12
+    state=c.post('/api/demo/advance?scenario=offline').json()
+    samples=[s for s in state['samples'] if s['deviceId']=='demo-1']
+    assert [s['status'] for s in samples]==['online','offline']
+    assert samples[-1]['latencyMs'] is None
+    state=c.post('/api/demo/advance?scenario=discovery').json()
+    assert [s['tick'] for s in state['samples'] if s['deviceId']=='demo-13']==[2]
+    assert client(p).get('/api/demo/state').json()==state
+    with sqlite3.connect(p) as db: db.execute('DROP TABLE device_samples')
+    migrated=client(p).get('/api/demo/state').json()
+    assert len(migrated['samples'])==13 and all(s['tick']==2 for s in migrated['samples'])
+    from app.database import Database
+    store=Database(p)
+    for _ in range(170): state=store.advance()
+    assert len(state['samples'])==168*13
+    assert min(s['tick'] for s in state['samples'])==5
+    assert len(store.reset()['samples'])==12

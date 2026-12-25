@@ -14,3 +14,7 @@ test('CSV escapes quotes and neutralizes spreadsheet formulas, excludes notes',(
 test('JSON report excludes notes and includes simulated history and rules',()=>{
  const state=createDemo();state.devices[0].notes='private';const report=JSON.parse(demoReport(state));assert.equal(report.source,'synthetic-demo');assert.equal(report.devices[0].notes,undefined);assert.deepEqual(report.history,state.history);assert.deepEqual(report.rules,state.rules);
 });
+test('JSON active incident snapshot contains affected IDs and no notes',async()=>{
+ const {advanceDemo}=await import('../src/model.ts');const s=advanceDemo(advanceDemo(createDemo(),'baseline'),'switch-outage');s.devices[4].notes='private-switch-note';
+ const raw=demoReport(s),r=JSON.parse(raw);assert.equal(r.activeIncidents.length,1);assert.equal(r.activeIncidents[0].rootDeviceId,'demo-5');assert.equal(r.activeIncidents[0].affectedDeviceIds.length,8);assert.ok(!raw.includes('private-switch-note'));
+});

@@ -43,3 +43,9 @@ test('PDF is multipage and has valid ASCII offsets and escaped text without note
  assert.ok(Number(pdf.match(/\/Type \/Pages \/Count (\d+)/)![1])>=2);
  assert.match(pdf,/Acknowledged/);assert.match(pdf,/Availability and latency/);
 });
+test('PDF shows current active root incidents separately from retained alerts without notes',async()=>{
+ const {advanceDemo,acknowledgeAll}=await import('../src/model.ts');let s=advanceDemo(advanceDemo(createDemo(),'baseline'),'switch-outage');s.devices[4].notes='private-switch-note';s=acknowledgeAll(s);
+ const data=buildReportData(s,24);assert.equal(data.incidents.length,1);assert.equal(data.incidents[0].root,'Lab switch');assert.equal(data.incidents[0].affected,9);
+ assert.match(buildPdfReport(s,24),/Active incidents at report time/);assert.doesNotMatch(buildPdfReport(s,24),/private-switch-note/);
+ s=advanceDemo(s,'switch-recovery');assert.equal(buildReportData(s,24).incidents.length,0);assert.equal(buildReportData(s,24).alerts.length,1);
+});

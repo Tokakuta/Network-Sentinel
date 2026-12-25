@@ -35,8 +35,8 @@ Network Sentinel est un projet de développement full-stack et de cybersécurit�
 | **Carte interactive** | Topologie fictive par liens de dépendance, cause racine et appareils injoignables, filtres et fiches. |
 | **Fiches appareils** | Métadonnées, dernière observation, notes et historique récent des changements d’état, disponibilité et latence sur 24 h ou 7 jours. |
 | **Activité** | Chronologie des changements d'état. |
-| **Alertes locales** | Centre d’alertes, règles activables, seuil de latence ajustable et acquittement. |
-| **Laboratoire** | Quatre exercices guidés : panne de switch, panne de passerelle, latence élevée et nouvel appareil ; référence initiale, diagnostic et vérification. |
+| **Alertes locales** | Centre d’incidents actifs (cause, impact, gravité), alertes historiques, règles et acquittement. |
+| **Laboratoire** | Six exercices guidés : switch, passerelle, Wi-Fi, pannes multiples, latence et nouvel équipement ; diagnostic compact et preuves dépliables. |
 | **Mode démo** | Jeu de données fictives, indépendant du réseau réel. |
 | **Exports** | CSV des dispositifs visibles, rapports PDF (24 h / 7 j) et JSON, sans notes ni inventaire importé. |
 
@@ -58,7 +58,11 @@ L’onglet **Map** regroupe les équipements par dépendance simulée : sonde en
 
 Depuis **Map** ou **Devices**, ouvrir un appareil, puis sélectionner **24h** ou **7d**. Chaque avance de la simulation ajoute une observation par appareil (statut et latence simulée). Les graphiques distinguent hors ligne, inconnu et absence de données. Le taux de disponibilité est calculé sur les observations connues ; la moyenne et le pic de latence ne concernent que les observations en ligne. L'historique est limité à 168 observations horaires par appareil. Les anciennes installations démarrent un historique à leur état courant, sans inventer des mesures passées.
 
-## Centre d'alertes
+## Centre d'incidents et d'alertes
+
+<div align="center"><img src="assets/incidents-demo.webp" alt="Une panne de switch et ses 8 appareils en aval" width="100%"/></div>
+
+La vue **Active incidents** identifie les pannes locales indépendantes, leur niveau de gravité et les équipements dont le chemin est bloqué. Recherche, filtres et fiches détaillées permettent d’analyser l’impact. Les alertes conservées restent distinctes de l’état courant : acquitter une alerte ne répare pas une panne. Les états inconnus ne sont pas assimilés à des pannes.
 
 <div align="center">
   <img src="assets/alerts-demo.webp" alt="Capture réelle du centre d’alertes et des règles" width="100%"/>
@@ -70,7 +74,11 @@ Les scénarios sont fictifs : pannes/rétablissements ciblés du routeur, switch
 
 <div align="center"><img src="assets/lab-start-demo.webp" alt="Laboratoire guidé sur données simulées" width="100%"/></div>
 
-L’onglet **Lab** propose quatre exercices guidés : panne du switch, panne de passerelle, latence élevée et apparition d’un équipement fictif. Chaque exercice commence par une préparation explicite de la topologie sans effacer les données. Le TP de disponibilité reproduit une panne, rétablit exactement le même switch puis collecte un relevé de stabilité. Chaque étape compare les appareils, compteurs, transitions et alertes à l'état effectivement obtenu. Le redémarrage d'un exercice réinitialise uniquement son journal, pas l'inventaire ni la simulation. Les exercices sont fictifs et aucun trafic réseau n’est généré.
+L’onglet **Lab** propose six exercices guidés : panne du switch, panne de passerelle, panne Wi-Fi, pannes multiples, latence élevée et apparition d’un équipement fictif. Chaque exercice commence par une préparation explicite de la topologie sans effacer les données. Le TP de disponibilité reproduit une panne, rétablit exactement le même switch puis collecte un relevé de stabilité. Chaque étape compare les appareils, compteurs, transitions et alertes à l'état effectivement obtenu. Lorsque le résultat correspond aux attentes, le journal affiche une seule synthèse de la cause et de son impact, avec la comparaison complète dépliable. En cas d’écart, les preuves sont visibles immédiatement. Le redémarrage d'un exercice réinitialise uniquement son journal, pas l'inventaire ni la simulation. Les exercices sont fictifs et aucun trafic réseau n’est généré.
+
+<div align="center"><img src="assets/lab-diagnosis-mobile-demo.webp" alt="Diagnostic compact du switch sur mobile" width="350"/></div>
+
+[Étude de cas : diagnostic d’une panne de switch](docs/case-study.md).
 
 ## Inventaire manuel
 
@@ -84,7 +92,7 @@ Import CSV avec prévisualisation, validation, dédoublonnage et confirmation d'
 
 <div align="center"><img src="assets/reports-demo.webp" alt="Aperçu du module de rapports de surveillance" width="100%"/></div>
 
-Dans **Devices**, le tableau affiche la latence simulée et permet de trier par nom, statut ou latence décroissante. **Export visible CSV** télécharge uniquement les résultats filtrés. Dans **Reports**, sélectionner une durée de 24 heures ou 7 jours simulés puis **Download PDF report** : bilan des appareils, disponibilité, latence moyenne et alertes conservées. **Download JSON report** exporte également les observations détaillées, les appareils, les événements, les règles et les alertes. Les notes libres et l'inventaire importé sont exclus des exports. Les fichiers sont générés localement, sans transfert externe.
+Dans **Devices**, le tableau affiche la latence simulée et permet de trier par nom, statut ou latence décroissante. **Export visible CSV** télécharge uniquement les résultats filtrés. Dans **Reports**, sélectionner une durée de 24 heures ou 7 jours simulés puis **Download PDF report** : bilan des appareils, incidents actifs au moment de l’export, disponibilité, latence moyenne et alertes conservées. **Download JSON report** exporte également les incidents actifs et observations détaillées, les appareils, les événements, les règles et les alertes. Les notes libres et l'inventaire importé sont exclus des exports. Les fichiers sont générés localement, sans transfert externe.
 
 ## Architecture
 
@@ -122,6 +130,7 @@ La séparation entre les données, les services et l'interface permet de constru
 | [**Roadmap**](docs/roadmap.md) | Phases de développement, tâches et validations. |
 | [**Inventaire manuel**](docs/inventory.md) | Import CSV et séparation des données. |
 | [**Historique, rapports et laboratoire**](docs/monitoring-lab.md) | Métriques, conservation, exports et exercices. |
+| [**Étude de cas**](docs/case-study.md) | Diagnostic reproductible, cause, impact et rétablissement. |
 | [**Sécurité**](docs/securite.md) | Autorisations, confidentialité et limites. |
 
 ## Roadmap
@@ -140,6 +149,7 @@ La séparation entre les données, les services et l'interface permet de constru
 - [x] Rapports PDF et JSON sur données fictives
 - [x] Laboratoire d'incidents guidés
 - [x] Topologie de dépendances, pannes corrélées et rétablissement ciblé
+- [x] Centre d’incidents actifs, six TP et journal diagnostique compact
 - [ ] Étude éventuelle d'une collecte locale autorisée
 - [ ] Tests, documentation de lancement et démo portfolio
 
@@ -190,7 +200,7 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-Pour le backend, installer `backend/requirements-dev.txt` dans l'environnement virtuel puis exécuter `python -m pytest` depuis `backend/`. Le parcours intégré `npm run test:api-browser` vérifie également la persistance SQLite après redémarrage du serveur (nécessite l'environnement Python et Chromium Playwright). Les 27 tests de logique JavaScript/TypeScript, 14 tests API, les deux compilations et les parcours navigateur ordinateur/mobile ont été vérifiés. Ils vérifient notamment la persistance, la durée de conservation des observations, les rapports et les scénarios du laboratoire. Les captures correspondent au prototype exécuté avec des données synthétiques. [Voir la capture mobile](assets/mobile-demo.webp).
+Pour le backend, installer `backend/requirements-dev.txt` dans l'environnement virtuel puis exécuter `python -m pytest` depuis `backend/`. Le parcours intégré `npm run test:api-browser` vérifie également la persistance SQLite après redémarrage du serveur (nécessite l'environnement Python et Chromium Playwright). Les 34 tests de logique JavaScript/TypeScript, 14 tests API, les deux compilations et les parcours navigateur ordinateur/mobile ont été vérifiés. Ils vérifient notamment la persistance, la durée de conservation des observations, les rapports et les scénarios du laboratoire. Les captures correspondent au prototype exécuté avec des données synthétiques. [Voir la capture mobile](assets/mobile-demo.webp).
 
 ## Sécurité et utilisation responsable
 

@@ -63,7 +63,7 @@ export default function Lab({demo,pending,onStep}:Props){
           <p>{current.instructions}</p>
           <div className="lab-predict">
             <h3>Expected outcome</h3>
-            <p>{attempt?.prediction.description??prediction.description}</p>
+            <strong className="lab-summary-title">{(attempt?.prediction??prediction).summary.title}</strong><p>{(attempt?.prediction??prediction).summary.detail}</p><details className="lab-comparison"><summary>Expected device changes</summary><p>{attempt?.prediction.description??prediction.description}</p></details>
             <p className="subtle">{attempt?.prediction.rule??prediction.rule}</p>
           </div>
           <h3>Investigation question</h3><p>{current.question}</p>
@@ -73,8 +73,9 @@ export default function Lab({demo,pending,onStep}:Props){
         </section>:<section className="lab-panel lab-complete"><h2>Exercise complete</h2><p>{results.filter(r=>r.matched).length} of {exercise.steps.length} simulated observations matched their expected outcomes. Review your evidence below and compare with Activity, Alerts or Devices in the main navigation.</p><p className="subtle">This is an instructional exercise, not a verification of any real network.</p></section>}
         {results.length>0&&<section className="lab-evidence" aria-label="Exercise observation log"><h2>Observation log</h2>{results.map((r,i)=><article className="lab-panel" key={i}>
           <div className="lab-header"><div><p className="lab-eyebrow">Step {i+1} / Fictional time {r.time}</p><h3>{exercise.steps[i].title}</h3></div><span className={r.matched?'lab-result matched':'lab-result review'}>{r.matched?'Matched':'Review'}</span></div>
-          <dl className="lab-detail"><dt>Expected</dt><dd>{r.expected}<br/><span className="subtle">{r.expectedCounts}</span></dd><dt>Observed</dt><dd>{r.actual}<br/><span className="subtle">{r.actualCounts}</span></dd><dt>Activity</dt><dd>{r.activity}</dd><dt>Alert</dt><dd>{r.alert}<br/><span className="subtle">{r.rule}</span></dd></dl>
-          <p>{r.review}</p>
+          <div className="lab-diagnosis"><strong>{r.diagnosis.title}</strong><p>{r.diagnosis.detail}</p><p className="subtle">{r.actualCounts}</p></div>
+          <dl className="lab-detail compact"><dt>Activity</dt><dd>{r.activity}</dd><dt>Alert</dt><dd>{r.alert}<br/><span className="subtle">{r.rule}</span></dd></dl>
+          <details className="lab-comparison" open={!r.matched||undefined}><summary>{r.matched?'Show expected vs observed evidence':'Review mismatch: expected vs observed'}</summary><dl className="lab-detail"><dt>Expected</dt><dd>{r.expected}<br/><span className="subtle">{r.expectedCounts}</span></dd><dt>Observed</dt><dd>{r.actual}<br/><span className="subtle">{r.actualCounts}</span></dd></dl><p>{r.review}</p></details>
           <div className="lab-takeaway"><h3>What to learn</h3><p>{exercise.steps[i].takeaway}</p></div>
         </article>)}</section>}
       </div>

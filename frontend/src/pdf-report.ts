@@ -1,3 +1,4 @@
+import {incidentSummary} from './incidents.ts';
 import type {AlertItem,DemoState,Status} from './model.ts';
 
 export type ReportHours=24|168;
@@ -17,7 +18,8 @@ export function buildReportData(state:DemoState,hours:ReportHours){
  const tickOf=(a:AlertItem)=>(a as AlertItem&{tick?:number}).tick??a.id;
  const alerts=state.alerts.filter(a=>tickOf(a)>=start&&tickOf(a)<=end).sort((a,b)=>tickOf(b)-tickOf(a));
  const current={online:metrics.filter(d=>d.status==='online').length,offline:metrics.filter(d=>d.status==='offline').length,unknown:metrics.filter(d=>d.status==='unknown').length,total:metrics.length};
- return {hours,start,end,current,metrics,alerts,observedTicks:new Set(window.map(s=>s.tick)).size};
+ const incidents=incidentSummary(state).incidents.map(i=>({kind:i.kind,severity:i.severity,root:i.root.name,affected:i.kind==='outage'?i.affected.length+1:null,valueMs:i.kind==='latency'?i.root.latencyMs:null}));
+ return {hours,start,end,current,metrics,alerts,incidents,observedTicks:new Set(window.map(s=>s.tick)).size};
 }
 
 const ascii=(value:unknown)=>String(value??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[\x00-\x1f\x7f]/g,' ').replace(/[^\x20-\x7e]/g,'?');
@@ -54,6 +56,7 @@ export function buildPdfReport(state:DemoState,hours:ReportHours):string{
  const row=(columns:Array<[number,unknown]>,index:number)=>{rect(40,y-5,515,22,index%2===0?pale:white);rect(40,y-5,515,0.5,line);for(const [x,value] of columns)text(x,y+3,value,9);y-=22;};
  const inventoryHeader=()=>{heading('Current demo inventory');tableHeader([[45,'Device'],[220,'Category'],[335,'Address'],[468,'Status']]);};
  const metricHeader=()=>{heading('Availability and latency by device');tableHeader([[45,'Device'],[218,'Seen'],[262,'Online'],[304,'Offline'],[345,'Unknown'],[404,'Avail.'],[486,'Avg. ms']]);};
+ const incidentHeader=()=>{heading('Active incidents at report time');tableHeader([[45,'Root device'],[220,'Type'],[335,'Severity'],[423,'Impact'],[490,'Latency']]);};
  const alertsHeader=()=>{heading('Alerts in period');tableHeader([[45,'Tick'],[103,'Device'],[297,'Type'],[389,'Value'],[462,'Acknowledged']]);};
 
  addPage();heading('Current inventory summary');
@@ -64,7 +67,10 @@ export function buildPdfReport(state:DemoState,hours:ReportHours):string{
  text(40,y,'Availability excludes unknown status; latency averages online measurements only.',10,false,muted);y-=16;
  text(40,y,'N/A = no known observations or valid online latency in this period.',10,false,muted);y-=16;
  text(40,y,'Alerts reflect only retained demo records; older alerts may no longer be stored.',10,false,muted);y-=33;
- inventoryHeader();
+ incidentHeader();
+ report.incidents.forEach((i,n)=>{if(y-22<60){addPage();incidentHeader();}row([[45,shorten(i.root,166)],[220,i.kind==='outage'?'Outage':'High latency'],[335,i.severity],[423,i.affected??'--'],[490,i.valueMs===null?'--':`${i.valueMs} ms`]],n);});
+ if(!report.incidents.length){text(45,y,'No active synthetic incident at report time.',10,false,muted);y-=20;}
+ y-=17;room(70);inventoryHeader();
  report.metrics.forEach((d,i)=>{if(y-22<60){addPage();inventoryHeader();}row([[45,shorten(d.name,166)],[220,shorten(d.category,108)],[335,shorten(d.address??'N/A',126)],[468,statusNames[d.status]]],i);});
  if(!report.metrics.length){text(45,y,'No demo devices.',10,false,muted);y-=20;}
  y-=17;room(70);metricHeader();

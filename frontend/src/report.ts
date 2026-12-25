@@ -1,3 +1,4 @@
+import {incidentSummary} from './incidents.ts';
 import type {DemoState,Device,Status} from './model.ts';
 export type DeviceSort='default'|'name'|'latency'|'status';
 const rank:Record<Status,number>={offline:0,unknown:1,online:2};
@@ -15,7 +16,8 @@ export function deviceCsv(devices:Device[]):string{
  return '\uFEFF'+rows.map(row=>row.map(cell).join(',')).join('\r\n')+'\r\n';
 }
 export function demoReport(state:DemoState):string{
- return JSON.stringify({schemaVersion:1,source:'synthetic-demo',tick:state.tick,devices:state.devices.map(({notes,...device})=>device),history:state.history,samples:state.samples??[],activity:state.events,alerts:state.alerts,rules:state.rules},null,2)+'\n';
+ const activeIncidents=incidentSummary(state).incidents.map(i=>({id:i.id,kind:i.kind,severity:i.severity,rootDeviceId:i.root.id,rootName:i.root.name,affectedDeviceIds:i.affected.map(d=>d.id),latencyMs:i.kind==='latency'?i.root.latencyMs:null}));
+ return JSON.stringify({schemaVersion:1,source:'synthetic-demo',tick:state.tick,activeIncidents,devices:state.devices.map(({notes,...device})=>device),history:state.history,samples:state.samples??[],activity:state.events,alerts:state.alerts,rules:state.rules},null,2)+'\n';
 }
 export function downloadText(filename:string,content:string,type:string):void{
  const url=URL.createObjectURL(new Blob([content],{type:type+';charset=utf-8'}));

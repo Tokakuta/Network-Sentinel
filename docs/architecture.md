@@ -1,19 +1,19 @@
 # Architecture et modèle de données
 
-## Proposition
+## Architecture actuelle
 
 ```mermaid
 flowchart LR
-    UI[Interface React / TypeScript] --> API[API locale Python / FastAPI]
-    API --> Service[Services métier]
-    Service --> DB[(SQLite)]
-    Demo[Fournisseur de données fictives] --> Service
-    Local[Collecte locale future et optionnelle] -. autorisation explicite .-> Service
+    UI[React / TypeScript] -->|Mode autonome| TS[Simulateur TypeScript]
+    TS --> LS[(localStorage)]
+    UI -->|Même origine, boucle locale| API[FastAPI]
+    API --> PY[Simulateur Python]
+    PY --> DB[(SQLite)]
 ```
 
-Le mode démonstration est indépendant de la future collecte. Les services métier consomment des observations normalisées ; ils ne supposent pas qu'une réponse absente correspond à un appareil éteint. L'interface affiche la provenance et la fraîcheur des données.
+Le navigateur autonome n'appelle pas l'API. Les deux modes reproduisent les mêmes scénarios synthétiques ; l'inventaire manuel reste séparé. Le serveur FastAPI peut servir le frontend compilé en mode API. Aucune collecte réelle n'est implémentée.
 
-## Modèle proposé
+## Modèle conceptuel
 
 | Entité | Champs essentiels |
 |---|---|
@@ -25,11 +25,11 @@ Le mode démonstration est indépendant de la future collecte. Les services mét
 | Alert | id, kind, device_id, observed_at, value_ms, acknowledged |
 | ManualInventory | key, name, category, address, notes (table distincte, aucune liaison à la démo) |
 
-États : `online`, `offline`, `unknown`. La dernière observation est calculée ou mise à jour lors de chaque observation valide. Horodatages stockés en UTC et convertis par l'interface.
+États : `online`, `offline`, `unknown`. La dernière observation est calculée ou mise à jour lors de chaque observation valide. Les observations utilisent une horloge fictive, distincte du temps réel.
 
 Les noms, adresses et identifiants de démo doivent être entièrement synthétiques, distincts des données réelles de l'utilisateur.
 
-## API proposée (locale, MVP)
+## API locale (MVP)
 
 | Méthode et route | Utilité |
 |---|---|
@@ -42,7 +42,7 @@ Les noms, adresses et identifiants de démo doivent être entièrement synthéti
 | GET /api/devices/{id}/observations | Historique |
 | GET /api/events | Événements |
 | POST /api/demo/reset | Réinitialisation des seules données fictives |
-| POST /api/demo/advance?scenario=status\|offline\|recover\|latency\|discovery | Simulation d'un scénario |
+| POST /api/demo/advance?scenario=status\|offline\|recover\|latency\|discovery | Simulation d'un scénario (dont baseline et les pannes/rétablissements ciblés du routeur, switch et point d’accès) |
 | GET /api/alerts | Boîte d'alertes |
 | GET /api/alerts/rules | Règles actuelles |
 | PATCH /api/alerts/rules/{kind} | Modifier activation et seuil |
@@ -53,26 +53,26 @@ Les noms, adresses et identifiants de démo doivent être entièrement synthéti
 | POST /api/inventory/remove | Retirer un enregistrement |
 | POST /api/inventory/clear | Effacement confirmé de l'inventaire manuel |
 
-## Organisation future du code
+## Organisation du code
 
 ```text
 Network-Sentinel/
-├── README.md
-├── docs/
+├── .github/                 CI, Dependabot, modèles d'issues
+├── assets/                  Logo et captures fictives
+├── docs/                    Architecture, guides et étude de cas
+├── examples/                Exemple d'inventaire CSV fictif
 ├── frontend/
-│   ├── src/components/
-│   ├── src/pages/
-│   └── src/services/
+│   ├── src/                 Interface, modèle, API, topologie, incidents et rapports
+│   ├── tests/               Tests Node et parcours Playwright
+│   └── public/              Assets de l'application
 ├── backend/
-│   ├── app/api/
-│   ├── app/models/
-│   ├── app/services/
-│   └── app/providers/
-├── tests/
-└── .gitignore
+│   ├── app/                 API FastAPI, SQLite, simulation et validation
+│   └── tests/               Tests pytest
+├── README.md
+└── LICENSE
 ```
 
-Le frontend et le backend sont implémentés pour les données de démonstration. Le premier mode fonctionne sans backend (localStorage). Le second utilise FastAPI et SQLite, avec le même format de données. Le serveur local peut servir le frontend compilé en mode API. Aucune source réelle ni collecte n'est implémentée. Les modèles et règles sont testés dans les deux couches.
+`frontend/src/model.ts` et `topology.ts` décrivent le modèle synthétique ; `incidents.ts` rassemble les causes actuelles ; `lab.ts` décrit les exercices. Le backend utilise `app/database.py` et `app/main.py`. Dans les deux modes, l'API et les modules métier ne sondent aucun appareil.
 
 ## Tests
 

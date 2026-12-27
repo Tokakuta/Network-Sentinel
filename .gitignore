@@ -29,3 +29,12 @@ frontend/inventory-demo.webp
 *.csv
 !examples/inventory-example.csv
 imports/
+
+# Generated browser checks and local reports
+frontend/*-demo.png
+*.db
+*.db-*
+network-sentinel-*.json
+network-sentinel-*.pdf
+!frontend/package.json
+!frontend/package-lock.json

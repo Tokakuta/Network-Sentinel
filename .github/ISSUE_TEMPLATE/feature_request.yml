@@ -1,0 +1,17 @@
+name: Feature request
+description: Suggest an improvement to the simulated lab
+title: "[Feature] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or learning need
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed improvement
+      description: Explain scope and how the behavior could be verified using synthetic data.
+    validations:
+      required: true

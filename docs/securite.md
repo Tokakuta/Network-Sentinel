@@ -31,7 +31,7 @@ Les enregistrements importés sont isolés dans une table SQLite distincte ou da
 
 ## Avant publication
 
-Conserver le dépôt privé pendant la conception. Vérifier les fichiers, captures, historiques, éventuels secrets et données personnelles. Le propriétaire décide explicitement du passage en public.
+Avant chaque publication, vérifier les fichiers, captures, historiques, éventuels secrets et données personnelles. Une publication du code ne rend pas les données locales ou une démo privée publiques.
 
 ## Limites d'interprétation
 
